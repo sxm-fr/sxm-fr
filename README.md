@@ -6,8 +6,6 @@
 
 ![GitHub activity, contribution streak, top languages, and contribution graph for @sxm-fr](./assets/github-stats.png)
 
-**Repositories:** [saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio) · [JalDrishti](https://github.com/Bipin1357/JalDrishti) · [web-scrapper](https://github.com/sxm-fr/web-scrapper) · [Website-25](https://github.com/sxm-fr/Website-25)
-
 ---
 
 ### Connect
