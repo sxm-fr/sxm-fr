@@ -1,4 +1,4 @@
-![Saksham Jaiswal (@sxm-fr) — Data science & web engineering hero card](./assets/hero-card.png)
+![Saksham Jaiswal (@sxm-fr) — Data science & web engineering hero card](./assets/hero-card.webp)
 
 **Saksham Jaiswal** (`@sxm-fr`) — Data science & web engineering (`Python`, `MySQL`, `NumPy`, `Pandas`, `React`, `GSAP`, `Tailwind`, GPU benchmarking, AI agents).
 
