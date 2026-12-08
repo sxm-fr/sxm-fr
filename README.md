@@ -4,6 +4,14 @@
 
 ---
 
+### Experience
+
+![Experience — Core Technical Member at Samarth TMSL and Smart India Hackathon 2026 (JalDrishti)](./assets/experience.png)
+
+B.Tech CSE (Data Science) at Techno Main Salt Lake · Core Technical Member at [Samarth TMSL](https://www.samarthtmsl.in) · Smart India Hackathon 2026 ([JalDrishti](https://github.com/Bipin1357/JalDrishti)).
+
+---
+
 ![GitHub activity, contribution streak, top languages, and contribution graph for @sxm-fr](./assets/stats.png)
 
 ---
