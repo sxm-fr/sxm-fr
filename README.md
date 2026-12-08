@@ -5,6 +5,13 @@
 
 ---
 
+![Activity & Focus Board — Active Workspace for @sxm-fr showing Current Focus and Recent Shipping & Repos](./assets/activity-focus-board.png)
+
+**Activity & Focus Board** (`sxm-fr` · 5 public repos · Kolkata, IST):  
+Current focus across **AI Agents & LLM Tooling**, **Data Science & ML**, and **Motion & Product UI** — actively shipping [saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio), [web-scrapper](https://github.com/sxm-fr/web-scrapper), [Website-25](https://github.com/sxm-fr/Website-25), [Prompter](https://github.com/sxm-fr/Prompter), and [sxm-fr](https://github.com/sxm-fr/sxm-fr).
+
+---
+
 ![Core Stack and Domains: Data Science & ML, Web & Motion UI, Systems & AI Agents](./assets/stack-card.png)
 
 - **Data Science & ML:** Python, NumPy, Pandas, Regression, Time Series, MySQL, Power BI
