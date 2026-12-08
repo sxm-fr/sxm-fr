@@ -1,7 +1,12 @@
+![Saksham Jaiswal (@sxm-fr) — Data science & web engineering hero card](./assets/hero-card.png)
+
+**Saksham Jaiswal** (`@sxm-fr`) — Data science & web engineering (`Python`, `MySQL`, `NumPy`, `Pandas`, `React`, `GSAP`, `Tailwind`, GPU benchmarking, AI agents).
+
+---
+
 ![GitHub activity, contribution streak, top languages, and contribution graph for @sxm-fr](./assets/github-stats.png)
 
-**Saksham Jaiswal** (`@sxm-fr`) — 31 contributions across 5 public repositories (Jul 2025 – Present), primary stack in JavaScript, Python, CSS, HTML, SCSS, and TypeScript.  
-Featured builds: [saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio) · [JalDrishti](https://github.com/sxm-fr/JalDrishti) · [web-scrapper](https://github.com/sxm-fr/web-scrapper) · [Website-25](https://github.com/sxm-fr/Website-25)
+**Repositories:** [saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio) · [JalDrishti](https://github.com/Bipin1357/JalDrishti) · [web-scrapper](https://github.com/sxm-fr/web-scrapper) · [Website-25](https://github.com/sxm-fr/Website-25)
 
 ---
 
