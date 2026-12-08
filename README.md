@@ -1,14 +1,12 @@
-![Saksham Jaiswal (@sxm-fr) — Data Science and Web Development](./assets/hero-card.png)
+![GitHub activity, contribution streak, top languages, and contribution graph for @sxm-fr](./assets/github-stats.png)
 
-**Saksham Jaiswal** (`@sxm-fr`) — Data Science & Web Development in Kolkata.  
-[GitHub](https://github.com/sxm-fr) · [LinkedIn](https://www.linkedin.com/in/jaiswalsaksham/) · [X](https://x.com/sakshamj_aiswal) · [Email](mailto:sakshamjais12@gmail.com)
+**Saksham Jaiswal** (`@sxm-fr`) — 31 contributions across 5 public repositories (Jul 2025 – Present), primary stack in JavaScript, Python, CSS, HTML, SCSS, and TypeScript.  
+Featured builds: [saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio) · [JalDrishti](https://github.com/sxm-fr/JalDrishti) · [web-scrapper](https://github.com/sxm-fr/web-scrapper) · [Website-25](https://github.com/sxm-fr/Website-25)
 
 ---
 
-![Activity & Focus Board for @sxm-fr showing focus areas and repositories](./assets/activity-focus-board.png)
+### Connect
 
-**Repositories**
-- [saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio) — Data Science & Web Development portfolio (`React 19`, `GSAP`, `Matter.js`)
-- [web-scrapper](https://github.com/sxm-fr/web-scrapper) — Dark prompt terminal with crosshair targeting (`React`, `Tailwind`)
-- [Website-25](https://github.com/sxm-fr/Website-25) — Web & mobile platform for [samarthtmsl.in](https://www.samarthtmsl.in) (`React`, `Capacitor`, `Chart.js`)
-- [sxm-fr](https://github.com/sxm-fr/sxm-fr) — GitHub profile repository and README cards
+![Connect with Saksham Jaiswal — Portfolio, LinkedIn, Email, X, and GitHub](./assets/connect-card.png)
+
+[Portfolio](https://saksham-portfolio-sand.vercel.app) · [LinkedIn](https://www.linkedin.com/in/jaiswalsaksham/) · [Email](mailto:sakshamjais12@gmail.com) · [X (@sakshamj_aiswal)](https://x.com/sakshamj_aiswal) · [GitHub (@sxm-fr)](https://github.com/sxm-fr)
