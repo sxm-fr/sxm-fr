@@ -1,6 +1,6 @@
-![Saksham Jaiswal (@sxm-fr) — Data science & web engineering hero card](./assets/hero.webp)
+![Saksham Jaiswal (@sxm-fr) — Data science & web engineering hero card](./assets/hero-v2.webp)
 
-**Saksham Jaiswal** (`@sxm-fr`) — Data science & web engineering (`Python`, `MySQL`, `NumPy`, `Pandas`, `React`, `GSAP`, `Tailwind`, GPU benchmarking, AI agents).
+**Saksham Jaiswal** (`@sxm-fr`) — CSE (Data Science) undergrad building practical AI, data workflows, and web apps.
 
 ---
 
@@ -13,15 +13,15 @@
 
 ---
 
-![GitHub activity, contribution streak, top languages, and contribution graph for @sxm-fr](./assets/stats.png)
+![GitHub activity, contribution streak, top languages, and contribution graph for @sxm-fr](./assets/stats-v2.png)
 
 ---
 
 ### Repositories
 
 **Owned builds (`sxm-fr`)**
-- **[saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio)** — Solo Data Science & Web Development portfolio built with React, GSAP, Matter.js, and Vite.
-- **[web-scrapper](https://github.com/sxm-fr/web-scrapper)** — Solo minimal dark AI prompt terminal with crosshair targeting and streaming output.
+- **[saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio)** — Data Science & Web Development portfolio built with React, GSAP, Matter.js, and Vite.
+- **[web-scrapper](https://github.com/sxm-fr/web-scrapper)** — Minimal dark AI prompt terminal with crosshair targeting and streaming output.
 - **[Website-25](https://github.com/sxm-fr/Website-25)** — Official web and Android platform for [Samarth TMSL](https://www.samarthtmsl.in) using React and Capacitor.
 - **[Prompter](https://github.com/sxm-fr/Prompter)** — Prompt engineering workspace and AI prompting experiments (WIP).
 - **[sxm-fr](https://github.com/sxm-fr/sxm-fr)** — GitHub profile README featuring dark-mode bento cards and live GitHub stats for `@sxm-fr`.
