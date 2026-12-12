@@ -2,7 +2,9 @@
 
 ### About
 
-I'm **Saksham Jaiswal**, a student at **Techno Main Salt Lake**.
+I'm **Saksham Jaiswal**, a student at **Techno Main Salt Lake**.  
+I work iteratively from quick focused experiments to full builds, keeping interfaces intentional and code minimal.  
+I like owning the bridge between frontend craft and data or validation checks so real-world inputs stay reliable before they ship.
 
 ![Contribution City — Saksham Jaiswal (@sxm-fr)](./assets/contribution-city-v5.webp)
 *Every building is a day; taller means more contributions.*
