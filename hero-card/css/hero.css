@@ -7,16 +7,16 @@
 }
 
 :root {
-  --bg-page: #04070e;
-  --bg-card: #050914;
-  --grid-line: rgba(132, 154, 194, 0.068);
-  --border-card: rgba(42, 54, 78, 0.58);
-  --text-primary: #eef2f7;
-  --text-muted: #78849b;
-  --text-dim: #5c667a;
-  --amber: #d4a438;
-  --amber-dim: rgba(212, 164, 56, 0.55);
-  --divider: rgba(132, 154, 194, 0.14);
+  --bg-page: #040814;
+  --bg-card: #060b18;
+  --grid-line: rgba(96, 134, 214, 0.088);
+  --border-card: rgba(58, 86, 146, 0.65);
+  --text-primary: #f8fafc;
+  --text-muted: #a6b8d4;
+  --text-dim: #7b8fb0;
+  --amber: #fbbf24;
+  --amber-dim: #f59e0b;
+  --divider: rgba(96, 134, 214, 0.28);
 }
 
 html,
@@ -51,7 +51,7 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: 16px;
-  padding: clamp(20px, 2.8vw, 38px) clamp(24px, 3.8vw, 52px) clamp(18px, 2.4vw, 32px);
+  padding: clamp(24px, 3vw, 40px) clamp(28px, 4vw, 54px) clamp(22px, 2.6vw, 34px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -71,16 +71,16 @@ body {
 
 .portrait-ambient {
   position: absolute;
-  right: 4%;
-  top: 10%;
-  width: 44%;
+  right: -2%;
+  top: 0%;
+  width: 56%;
   aspect-ratio: 1 / 1;
-  border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(212, 164, 56, 0.16) 0%,
-    rgba(139, 92, 246, 0.075) 46%,
-    rgba(5, 9, 20, 0) 74%
+    rgba(245, 158, 11, 0.24) 0%,
+    rgba(139, 92, 246, 0.12) 32%,
+    rgba(56, 189, 248, 0.035) 48%,
+    rgba(6, 11, 24, 0) 68%
   );
   opacity: 0;
   pointer-events: none;
@@ -94,7 +94,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: clamp(10px, 0.92vw, 12px);
+  font-size: clamp(11px, 1.05vw, 13px);
+  font-weight: 500;
   letter-spacing: 0.18em;
   color: var(--text-muted);
   opacity: 0;
@@ -102,6 +103,7 @@ body {
 
 .header-right {
   letter-spacing: 0.06em;
+  color: var(--text-primary);
 }
 
 /* Main two-column body */
@@ -110,9 +112,10 @@ body {
   z-index: 2;
   flex: 1;
   display: grid;
-  grid-template-columns: 1.15fr 0.95fr;
+  grid-template-columns: 1.22fr 0.88fr;
   align-items: center;
-  gap: clamp(16px, 2.4vw, 36px);
+  gap: clamp(20px, 2.8vw, 40px);
+  padding: clamp(6px, 0.8vw, 12px) 0;
   min-height: 0;
 }
 
@@ -124,33 +127,33 @@ body {
 }
 
 .greeting {
-  font-size: clamp(10px, 0.95vw, 12.5px);
+  font-size: clamp(11px, 1.08vw, 13.5px);
   letter-spacing: 0.22em;
   color: var(--amber);
-  font-weight: 500;
-  margin-bottom: clamp(10px, 1.3vw, 16px);
+  font-weight: 600;
+  margin-bottom: clamp(12px, 1.4vw, 18px);
   opacity: 0;
 }
 
 .name-canvas {
   display: block;
-  width: min(100%, 560px);
+  width: min(100%, 620px);
   height: auto;
-  aspect-ratio: 1160 / 390;
+  aspect-ratio: 620 / 230;
 }
 
 .tech-stack {
-  margin-top: clamp(12px, 1.5vw, 20px);
-  font-size: clamp(14px, 1.55vw, 20px);
-  font-weight: 500;
+  margin-top: clamp(14px, 1.7vw, 22px);
+  font-size: clamp(15px, 1.75vw, 22px);
+  font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.01em;
   opacity: 0;
 }
 
 .tech-sub {
-  margin-top: clamp(5px, 0.65vw, 9px);
-  font-size: clamp(11px, 1.05vw, 14px);
+  margin-top: clamp(6px, 0.75vw, 10px);
+  font-size: clamp(12px, 1.15vw, 15px);
   color: var(--text-muted);
   opacity: 0;
 }
@@ -181,7 +184,7 @@ body {
 }
 
 .hud-svg {
-  filter: drop-shadow(0 0 6px rgba(212, 164, 56, 0.24));
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.34));
 }
 
 .scan-beam {
@@ -189,16 +192,16 @@ body {
   left: 6%;
   right: 6%;
   top: 10%;
-  height: 1.5px;
+  height: 1.8px;
   background: linear-gradient(
     90deg,
-    rgba(212, 164, 56, 0) 0%,
-    rgba(212, 164, 56, 0.85) 20%,
-    rgba(253, 230, 138, 0.95) 50%,
-    rgba(212, 164, 56, 0.85) 80%,
-    rgba(212, 164, 56, 0) 100%
+    rgba(245, 158, 11, 0) 0%,
+    rgba(251, 191, 36, 0.95) 20%,
+    rgba(254, 240, 138, 1) 50%,
+    rgba(251, 191, 36, 0.95) 80%,
+    rgba(245, 158, 11, 0) 100%
   );
-  box-shadow: 0 0 8px rgba(212, 164, 56, 0.45);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.72);
   opacity: 0;
   pointer-events: none;
   z-index: 4;
@@ -257,14 +260,15 @@ body {
 }
 
 .stat-label {
-  font-size: clamp(9px, 0.78vw, 10.5px);
+  font-size: clamp(10px, 0.9vw, 11.5px);
+  font-weight: 500;
   letter-spacing: 0.16em;
   color: var(--text-muted);
 }
 
 .stat-value {
-  font-size: clamp(18px, 2.2vw, 28px);
-  font-weight: 600;
+  font-size: clamp(20px, 2.5vw, 31px);
+  font-weight: 700;
   color: var(--text-primary);
   line-height: 1;
 }

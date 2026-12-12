@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const HERO_DIR = path.join(ROOT, "hero-card");
-const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v4.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v5.webp");
 const TMP_DIR = "/tmp/sxm-hero-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");
@@ -181,7 +181,7 @@ async function main() {
   const CHROME = findChrome();
   const WIDTH = 1200;
   const HEIGHT = 675;
-  const NUM_FRAMES = 64;
+  const NUM_FRAMES = 72;
   const FRAME_MS = 75;
   const FINAL_HOLD_MS = 1800;
 

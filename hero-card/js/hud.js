@@ -26,29 +26,29 @@ export function createHud(svgEl) {
   svgEl.appendChild(rotatingGroup);
 
   const outerArcs = [
-    { r: 380, start: 133, end: 304, stroke: "rgba(148, 162, 206, 0.44)", w: 1.35 },
-    { r: 380, start: 330, end: 36, stroke: "rgba(218, 182, 92, 0.48)", w: 1.35 },
-    { r: 380, start: 62, end: 118, stroke: "rgba(154, 166, 204, 0.38)", w: 1.3 },
-    { r: 380, start: 36, end: 62, stroke: "rgba(148, 160, 198, 0.24)", w: 1.1 },
-    { r: 380, start: 118, end: 133, stroke: "rgba(148, 160, 198, 0.24)", w: 1.1 },
-    { r: 380, start: 304, end: 330, stroke: "rgba(148, 160, 198, 0.24)", w: 1.1 },
+    { r: 380, start: 133, end: 304, stroke: "rgba(129, 140, 248, 0.56)", w: 1.45 },
+    { r: 380, start: 330, end: 36, stroke: "rgba(251, 191, 36, 0.64)", w: 1.45 },
+    { r: 380, start: 62, end: 118, stroke: "rgba(96, 165, 250, 0.48)", w: 1.4 },
+    { r: 380, start: 36, end: 62, stroke: "rgba(129, 140, 248, 0.28)", w: 1.15 },
+    { r: 380, start: 118, end: 133, stroke: "rgba(129, 140, 248, 0.28)", w: 1.15 },
+    { r: 380, start: 304, end: 330, stroke: "rgba(129, 140, 248, 0.28)", w: 1.15 },
   ];
 
   const innerSegments = [
-    // Highlighted amber / gold arcs & indicator marks
-    { r: 362, start: 336, end: 351, stroke: "rgba(234, 196, 98, 0.88)", w: 1.75 },
-    { r: 362, start: 354.5, end: 355.5, stroke: "rgba(250, 206, 88, 0.98)", w: 2.2 },
-    { r: 362, start: 0, end: 27, stroke: "rgba(236, 198, 98, 0.90)", w: 1.75 },
-    { r: 362, start: 67, end: 75, stroke: "rgba(214, 186, 122, 0.78)", w: 1.6 },
-    { r: 362, start: 266, end: 294, stroke: "rgba(240, 202, 108, 0.90)", w: 1.8 },
-    // Highlighted cool slate-violet arcs & indicator marks
-    { r: 362, start: 83.5, end: 84.5, stroke: "rgba(182, 184, 224, 0.80)", w: 2.0 },
-    { r: 362, start: 93, end: 112, stroke: "rgba(174, 168, 222, 0.82)", w: 1.65 },
-    { r: 362, start: 140, end: 200, stroke: "rgba(178, 170, 228, 0.86)", w: 1.75 },
-    { r: 362, start: 208.5, end: 209.5, stroke: "rgba(250, 206, 88, 0.95)", w: 2.2 },
-    { r: 362, start: 214, end: 230, stroke: "rgba(174, 168, 222, 0.82)", w: 1.65 },
-    { r: 362, start: 240, end: 247, stroke: "rgba(164, 166, 208, 0.76)", w: 1.6 },
-    { r: 362, start: 253, end: 255.5, stroke: "rgba(244, 196, 78, 0.90)", w: 1.9 },
+    // Rich saturated amber-gold arcs & indicator marks
+    { r: 362, start: 336, end: 351, stroke: "rgba(251, 191, 36, 0.94)", w: 1.85 },
+    { r: 362, start: 354.5, end: 355.5, stroke: "rgba(253, 224, 71, 1)", w: 2.3 },
+    { r: 362, start: 0, end: 27, stroke: "rgba(251, 191, 36, 0.96)", w: 1.85 },
+    { r: 362, start: 67, end: 75, stroke: "rgba(245, 158, 11, 0.88)", w: 1.7 },
+    { r: 362, start: 266, end: 294, stroke: "rgba(251, 191, 36, 0.96)", w: 1.9 },
+    // Vivid indigo / violet / sky-cyan orbital segments & marks
+    { r: 362, start: 83.5, end: 84.5, stroke: "rgba(56, 189, 248, 0.92)", w: 2.15 },
+    { r: 362, start: 93, end: 112, stroke: "rgba(167, 139, 250, 0.90)", w: 1.75 },
+    { r: 362, start: 140, end: 200, stroke: "rgba(167, 139, 250, 0.94)", w: 1.85 },
+    { r: 362, start: 208.5, end: 209.5, stroke: "rgba(253, 224, 71, 1)", w: 2.3 },
+    { r: 362, start: 214, end: 230, stroke: "rgba(139, 92, 246, 0.88)", w: 1.75 },
+    { r: 362, start: 240, end: 247, stroke: "rgba(56, 189, 248, 0.86)", w: 1.7 },
+    { r: 362, start: 253, end: 255.5, stroke: "rgba(251, 191, 36, 0.96)", w: 2.0 },
   ];
 
   const trackedPaths = [];
@@ -83,8 +83,8 @@ export function createHud(svgEl) {
     line.setAttribute("y1", y1.toFixed(2));
     line.setAttribute("x2", x2.toFixed(2));
     line.setAttribute("y2", y2.toFixed(2));
-    line.setAttribute("stroke", "rgba(238, 192, 78, 0.62)");
-    line.setAttribute("stroke-width", "1.3");
+    line.setAttribute("stroke", "rgba(251, 191, 36, 0.84)");
+    line.setAttribute("stroke-width", "1.5");
     line.style.opacity = "0";
     staticGroup.appendChild(line);
     return line;
@@ -104,8 +104,8 @@ export function createHud(svgEl) {
         t.style.opacity = String(tickOpacity);
       }
 
-      // Subtle continuous HUD rotation once constructed
-      const angle = (idleSeconds * 2.8) % 360;
+      // Calm orbital rotation at 0.50x speed (1.4 deg/s)
+      const angle = (idleSeconds * 1.4) % 360;
       rotatingGroup.setAttribute("transform", `rotate(${angle.toFixed(2)} ${CX} ${CY})`);
     },
   };

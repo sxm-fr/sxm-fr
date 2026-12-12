@@ -9,8 +9,19 @@ function hash2D(x, y) {
   return s - Math.floor(s);
 }
 
+function boostColor(r, g, b, inFace) {
+  const avg = (r + g + b) / 3;
+  const sat = inFace ? 1.68 : 1.85;
+  const lift = inFace ? 1.32 : 1.24;
+  const bias = inFace ? 16 : 8;
+  const rr = Math.max(0, Math.min(255, Math.round((avg + (r - avg) * sat) * lift + bias)));
+  const gg = Math.max(0, Math.min(255, Math.round((avg + (g - avg) * sat) * (lift * 0.95) + bias * 0.6)));
+  const bb = Math.max(0, Math.min(255, Math.round((avg + (b - avg) * sat) * 1.05 + 4)));
+  return [rr, gg, bb];
+}
+
 /**
- * Loads ./assets/avatar.png and samples its pixel brightness & color into
+ * Loads avatar image and samples pixel brightness & color into saturated
  * # and + particle glyphs with warm amber/gold and cool highlight tones.
  */
 export async function buildPortraitParticles(imgSrc) {
@@ -58,16 +69,13 @@ export async function buildPortraitParticles(imgSrc) {
       if (isLeftCreamBg || isTopCreamBg || isRightInnerWall) continue;
       if (rawLum < 0.08) continue;
 
-      const lum = Math.pow(rawLum, 0.70);
-      const ch = lum > 0.62 ? "+" : "#";
+      const lum = Math.pow(rawLum, 0.62);
+      const ch = lum > 0.60 ? "+" : "#";
 
-      // Gentle face contrast boost so facial features remain crisp on #050914
+      // Vivid color saturation boost so portrait looks luminous on deep navy
       const inFace = nx > 0.24 && nx < 0.74 && ny > 0.16 && ny < 0.78;
-      const lift = inFace ? 1.24 : 1.15;
-      const rr = Math.min(255, Math.round(r * lift + (inFace ? 16 : 10)));
-      const gg = Math.min(255, Math.round(g * (lift * 0.94) + (inFace ? 10 : 6)));
-      const bb = Math.min(255, Math.round(b * 0.96 + 4));
-      const alpha = (inFace ? 0.56 : 0.46) + 0.44 * lum;
+      const [rr, gg, bb] = boostColor(r, g, b, inFace);
+      const alpha = Math.min(1, (inFace ? 0.68 : 0.58) + 0.36 * lum);
 
       particles.push({
         x,
@@ -129,8 +137,8 @@ export function renderPortraitParticles(canvas, particles, scanYNorm, settledAlp
  * Precomputes the segmented dot-matrix / # glyph cells for "Saksham" and "Jaiswal".
  */
 export function buildNameGlyphs() {
-  const W = 1160;
-  const H = 390;
+  const W = 1240;
+  const H = 460;
   const mask = document.createElement("canvas");
   mask.width = W;
   mask.height = H;
@@ -138,25 +146,25 @@ export function buildNameGlyphs() {
   mCtx.fillStyle = "#000";
   mCtx.fillRect(0, 0, W, H);
   mCtx.fillStyle = "#fff";
-  mCtx.font = "800 156px 'JetBrains Mono', 'SF Mono', Menlo, monospace";
+  mCtx.font = "800 186px 'JetBrains Mono', 'SF Mono', Menlo, monospace";
   mCtx.textBaseline = "top";
   mCtx.fillText("Saksham", 4, 8);
-  mCtx.fillText("Jaiswal", 4, 194);
+  mCtx.fillText("Jaiswal", 4, 232);
   const px = mCtx.getImageData(0, 0, W, H).data;
 
   const cells = [];
-  const STEP_X = 9;
-  const STEP_Y = 11;
-  for (let y = 4; y < 386; y += STEP_Y) {
-    for (let x = 2; x < 1152; x += STEP_X) {
+  const STEP_X = 11;
+  const STEP_Y = 13;
+  for (let y = 6; y < 454; y += STEP_Y) {
+    for (let x = 2; x < 1230; x += STEP_X) {
       const val = px[(y * W + x) * 4];
       if (val > 45) {
         cells.push({
           x,
           y,
           val,
-          row: y < 185 ? 0 : 1,
-          nx: clamp01(x / 840),
+          row: y < 224 ? 0 : 1,
+          nx: clamp01(x / 880),
           seed: hash2D(x, y),
         });
       }
@@ -174,7 +182,7 @@ export function renderNameGlyphs(canvas, cells, row0Prog, row1Prog) {
 
   if (row0Prog <= 0 && row1Prog <= 0) return;
 
-  ctx.font = "700 11px 'JetBrains Mono', 'SF Mono', Menlo, monospace";
+  ctx.font = "700 13px 'JetBrains Mono', 'SF Mono', Menlo, monospace";
   ctx.textBaseline = "middle";
 
   for (let i = 0; i < cells.length; i++) {
@@ -191,8 +199,14 @@ export function renderNameGlyphs(canvas, cells, row0Prog, row1Prog) {
     else if (local < 0.75) ch = "+";
     else ch = c.val < 175 ? "+" : "#";
 
-    const bright = Math.round(182 + 73 * (c.val / 255));
-    ctx.fillStyle = `rgba(${bright},${bright},${Math.min(255, bright + 6)},${local.toFixed(3)})`;
+    if (local < 0.65) {
+      ctx.fillStyle = c.seed > 0.45
+        ? `rgba(251, 191, 36, ${local.toFixed(3)})`
+        : `rgba(56, 189, 248, ${local.toFixed(3)})`;
+    } else {
+      const bright = Math.round(218 + 37 * (c.val / 255));
+      ctx.fillStyle = `rgba(${bright},${bright},255,${local.toFixed(3)})`;
+    }
     ctx.fillText(ch, c.x, c.y);
   }
 }

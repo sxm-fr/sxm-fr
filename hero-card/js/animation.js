@@ -34,9 +34,9 @@ export function createAnimationController({
   renderName,
   dom,
 }) {
-  // Extended timeline so circular HUD construction grows by +0.25x (1056ms -> 1320ms)
-  // and name + photo animations start strictly after all static texts finish loading.
-  const TOTAL_DURATION_MS = 5280;
+  // Circle speed set to 0.50x (HUD construction takes 2640ms across 0.14..0.58 of a 6000ms cycle).
+  // Name + photo animations start strictly after all static texts finish loading.
+  const TOTAL_DURATION_MS = 6000;
   let startTime = null;
   let rafId = null;
 
@@ -56,38 +56,38 @@ export function createAnimationController({
       el.style.opacity = "1";
     });
 
-    // PHASE 1 (0.00 - 0.16): Static texts load first while name & photo stay hidden
-    const headerAlpha = easeOutCubic(phaseWindow(t, 0.0, 0.08));
+    // PHASE 1 (0.00 - 0.14): Static texts load clearly first while name & photo stay hidden
+    const headerAlpha = easeOutCubic(phaseWindow(t, 0.0, 0.07));
     dom.header.style.opacity = headerAlpha.toFixed(3);
-    revealTextByCharacters(dom.greeting, originalTexts.greeting, phaseWindow(t, 0.01, 0.09));
-    revealTextByCharacters(dom.stack, originalTexts.stack, phaseWindow(t, 0.05, 0.13));
-    revealTextByCharacters(dom.sub, originalTexts.sub, phaseWindow(t, 0.08, 0.16));
+    revealTextByCharacters(dom.greeting, originalTexts.greeting, phaseWindow(t, 0.01, 0.08));
+    revealTextByCharacters(dom.stack, originalTexts.stack, phaseWindow(t, 0.04, 0.11));
+    revealTextByCharacters(dom.sub, originalTexts.sub, phaseWindow(t, 0.07, 0.14));
 
-    // PHASE 2 (0.16 - 0.41): Circular HUD construction (+0.25x longer: 1320ms vs 1056ms) & ambient glow
-    const hudProg = phaseWindow(t, 0.16, 0.41);
-    const idleSec = t > 0.41 ? elapsedSec - (TOTAL_DURATION_MS * 0.41) / 1000 : 0;
+    // PHASE 2 (0.14 - 0.58): Circular HUD construction at 0.50x speed (2640ms) & ambient glow
+    const hudProg = phaseWindow(t, 0.14, 0.58);
+    const idleSec = t > 0.36 ? elapsedSec - (TOTAL_DURATION_MS * 0.36) / 1000 : 0;
     hud.update(hudProg, Math.max(0, idleSec));
 
-    const ambientAlpha = easeOutCubic(phaseWindow(t, 0.18, 0.46));
+    const ambientAlpha = easeOutCubic(phaseWindow(t, 0.16, 0.56));
     const idleBreath = t >= 1 ? 0.92 + 0.08 * Math.sin(elapsedSec * 1.1) : 1;
     dom.ambient.style.opacity = (ambientAlpha * idleBreath).toFixed(3);
 
-    // PHASE 3 & 4 (0.34 - 0.78): Photo scanning beam + progressive particle reconstruction (starts after static texts)
-    const scanProg = phaseWindow(t, 0.34, 0.76);
+    // PHASE 3 & 4 (0.34 - 0.80): Photo scanning beam + progressive particle reconstruction (starts after static texts)
+    const scanProg = phaseWindow(t, 0.34, 0.78);
     const scanNorm = easeOutCubic(scanProg);
     const beamFadeIn = phaseWindow(t, 0.34, 0.39);
-    const beamFadeOut = 1 - phaseWindow(t, 0.72, 0.79);
+    const beamFadeOut = 1 - phaseWindow(t, 0.74, 0.81);
     const beamOpacity = Math.min(beamFadeIn, beamFadeOut);
 
     dom.scanBeam.style.opacity = beamOpacity.toFixed(3);
     dom.scanBeam.style.top = `${(12 + scanNorm * 76).toFixed(2)}%`;
 
-    const settledAlpha = phaseWindow(t, 0.74, 0.84);
+    const settledAlpha = phaseWindow(t, 0.76, 0.86);
     renderPortrait(portraitCanvas, portraitParticles, scanNorm * 1.12, settledAlpha);
 
-    // PHASE 5 (0.50 - 0.90): Dot-matrix name animation (starts after static texts have loaded)
-    const row0Prog = easeOutCubic(phaseWindow(t, 0.50, 0.74));
-    const row1Prog = easeOutCubic(phaseWindow(t, 0.62, 0.88));
+    // PHASE 5 (0.52 - 0.92): Dot-matrix name animation (starts after static texts have loaded)
+    const row0Prog = easeOutCubic(phaseWindow(t, 0.52, 0.76));
+    const row1Prog = easeOutCubic(phaseWindow(t, 0.64, 0.90));
     renderName(nameCanvas, nameCells, row0Prog, row1Prog);
   }
 
