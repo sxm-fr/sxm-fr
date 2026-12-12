@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const OUT_WEBP = path.join(ROOT, "assets", "hero-living.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v2.webp");
 const TMP_DIR = "/tmp/sxm-hero-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const HTML_PATH = path.join(TMP_DIR, "hero.html");
@@ -432,7 +432,7 @@ function buildHtml(stats) {
       }
     }
 
-    // Load avatar and precompute colored halftone portrait cells
+    // Load avatar and precompute #/+ halftone portrait inside the orbital frame (matching reference square-cut pillars + soft bottom fade)
     const portraitCanvas = document.getElementById('portraitCanvas');
     const pCtx = portraitCanvas.getContext('2d');
     const staticPortraitCanvas = document.createElement('canvas');
@@ -447,34 +447,36 @@ function buildHtml(stats) {
         off.width = 800;
         off.height = 800;
         const oCtx = off.getContext('2d');
-        oCtx.drawImage(avatarImg, 70, 55, 660, 660);
+        // Draw square portrait centered inside the orbital ring
+        oCtx.drawImage(avatarImg, 130, 115, 540, 540);
         const px = oCtx.getImageData(0, 0, 800, 800).data;
 
-        const CELL = 10;
-        const cx = 400, cy = 400, maxR = 304;
-        const glyphs = ['.', ':', '+', '*', '#', '@'];
+        const CELL = 9.5;
+        const cx = 400, cy = 400, clipR = 322;
         spCtx.font = "700 10.5px 'JetBrains Mono', 'SF Mono', Menlo, monospace";
         spCtx.textAlign = 'center';
         spCtx.textBaseline = 'middle';
 
-        for (let y = 92; y < 708; y += CELL) {
-          for (let x = 92; x < 708; x += CELL) {
-            const dx = x - cx, dy = y - cy;
+        for (let y = 115; y < 660; y += CELL) {
+          for (let x = 130; x < 670; x += CELL) {
+            const ix = Math.round(x);
+            const iy = Math.round(y);
+            const dx = ix - cx, dy = iy - cy;
             const r = Math.hypot(dx, dy);
-            if (r > maxR) continue;
-            const idx = (y * 800 + x) * 4;
+            if (r > clipR) continue;
+            const idx = (iy * 800 + ix) * 4;
             const red = px[idx], grn = px[idx + 1], blu = px[idx + 2];
             const rawLum = (0.299 * red + 0.587 * grn + 0.114 * blu) / 255;
-            if (rawLum < 0.05) continue;
-            const lum = Math.pow(rawLum, 0.72);
-            const edgeFade = Math.min(1, (maxR - r) / 34);
-            const gIdx = Math.min(glyphs.length - 1, Math.floor(lum * glyphs.length));
-            const rr = Math.min(255, Math.round(red * 1.24 + 18));
-            const gg = Math.min(255, Math.round(grn * 1.15 + 12));
-            const bb = Math.min(255, Math.round(blu * 1.05 + 6));
-            const alpha = (0.55 + 0.45 * lum) * edgeFade;
+            if (rawLum < 0.08) continue;
+
+            const lum = Math.pow(rawLum, 0.78);
+            const ch = lum > 0.62 ? '+' : '#';
+            const rr = Math.min(255, Math.round(red * 1.18 + 14));
+            const gg = Math.min(255, Math.round(grn * 1.10 + 10));
+            const bb = Math.min(255, Math.round(blu * 1.02 + 6));
+            const alpha = 0.52 + 0.46 * lum;
             spCtx.fillStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',' + alpha.toFixed(3) + ')';
-            spCtx.fillText(glyphs[gIdx], x, y);
+            spCtx.fillText(ch, ix, iy);
           }
         }
         resolve();
@@ -546,31 +548,61 @@ function buildHtml(stats) {
         nCtx.fillText(ch, c.x + dx, c.y);
       }
 
-      // 3. Render rotating orbital rings around crisp ASCII portrait
+      // 3. Render exact dual thin concentric circles + segmented gold/lavender arcs & micro-dots
       pCtx.clearRect(0, 0, 800, 800);
       pCtx.drawImage(staticPortraitCanvas, 0, 0);
 
+      const deg = (d) => (d * Math.PI) / 180;
       pCtx.save();
       pCtx.translate(400, 400);
-      pCtx.rotate(t * tau);
-      pCtx.strokeStyle = 'rgba(202, 154, 46, 0.48)';
-      pCtx.lineWidth = 1.6;
+
+      // Two subtle full concentric hairline circles (inner + outer track)
+      pCtx.lineWidth = 1.1;
+      pCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
       pCtx.beginPath();
-      pCtx.arc(0, 0, 344, 0.2, Math.PI * 1.15);
-      pCtx.stroke();
-      pCtx.strokeStyle = 'rgba(139, 92, 246, 0.45)';
-      pCtx.beginPath();
-      pCtx.arc(0, 0, 344, Math.PI * 1.32, Math.PI * 1.95);
+      pCtx.arc(0, 0, 332, 0, tau);
       pCtx.stroke();
 
-      pCtx.rotate(-t * tau * 2);
-      pCtx.strokeStyle = 'rgba(148, 163, 184, 0.26)';
-      pCtx.lineWidth = 1.2;
-      pCtx.setLineDash([6, 10]);
+      pCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
       pCtx.beginPath();
-      pCtx.arc(0, 0, 324, 0, tau);
+      pCtx.arc(0, 0, 360, 0, tau);
       pCtx.stroke();
-      pCtx.setLineDash([]);
+
+      // Rotating segmented gold (right/top-right/bottom-right) & lavender (left/bottom-left) arcs + ticks
+      pCtx.save();
+      pCtx.rotate(t * tau);
+      pCtx.lineCap = 'round';
+
+      const goldSegments = [
+        [-94, -46, 344, 1.5],
+        [-22, -19, 344, 1.8],
+        [6, 44, 348, 1.5],
+        [98, 148, 344, 1.4],
+        [-2, 0, 353, 2.0],
+      ];
+      pCtx.strokeStyle = 'rgba(202, 166, 74, 0.72)';
+      for (const [a, b, rad, lw] of goldSegments) {
+        pCtx.lineWidth = lw;
+        pCtx.beginPath();
+        pCtx.arc(0, 0, rad, deg(a), deg(b));
+        pCtx.stroke();
+      }
+
+      const lavenderSegments = [
+        [-152, -118, 344, 1.5],
+        [-174, -172, 344, 1.8],
+        [138, 198, 346, 1.5],
+        [64, 92, 348, 1.4],
+        [112, 114, 344, 1.8],
+      ];
+      pCtx.strokeStyle = 'rgba(148, 138, 214, 0.68)';
+      for (const [a, b, rad, lw] of lavenderSegments) {
+        pCtx.lineWidth = lw;
+        pCtx.beginPath();
+        pCtx.arc(0, 0, rad, deg(a), deg(b));
+        pCtx.stroke();
+      }
+      pCtx.restore();
       pCtx.restore();
 
       // Live indicator pulse

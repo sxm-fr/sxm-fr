@@ -30,12 +30,12 @@ jobs:
 
       - name: Commit and push updated hero card
         run: |
-          if git diff --quiet assets/hero-living.webp; then
+          if git diff --quiet assets/hero-living-v2.webp; then
             echo "Hero card unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/hero-living.webp
+          git add assets/hero-living-v2.webp
           git commit -m "chore: update live living-identity hero stats"
           git push
