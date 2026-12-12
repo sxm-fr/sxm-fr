@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CITY_DIR = path.join(ROOT, "city-card");
-const OUT_WEBP = path.join(ROOT, "assets", "contribution-city-v5.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "contribution-city-v6.webp");
 const TMP_DIR = "/tmp/sxm-city-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");
@@ -209,7 +209,7 @@ async function main() {
     await call("Emulation.setDeviceMetricsOverride", {
       width: WIDTH,
       height: HEIGHT,
-      deviceScaleFactor: 1,
+      deviceScaleFactor: 2,
       mobile: false,
     });
 
@@ -255,8 +255,8 @@ async function main() {
       framePaths.push(fp);
     }
 
-    // Play animation once on load (-loop 1) and stay static on the settled final frame
-    const args = ["-loop", "1", "-min_size", "-mixed", "-q", "90"];
+    // Play animation once on load (-loop 1) with pure lossless compression for crisp 2x Retina lines & type
+    const args = ["-loop", "1", "-min_size"];
     framePaths.forEach((fp, idx) => {
       const delay = idx === framePaths.length - 1 ? FINAL_HOLD_MS : FRAME_MS;
       args.push("-d", String(delay), fp);
