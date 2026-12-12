@@ -63,14 +63,14 @@ export function createAnimationController({
     revealTextByCharacters(dom.stack, originalTexts.stack, phaseWindow(t, 0.04, 0.11));
     revealTextByCharacters(dom.sub, originalTexts.sub, phaseWindow(t, 0.07, 0.14));
 
-    // PHASE 2 (0.14 - 0.58): Circular HUD construction at 0.50x speed (2640ms) & ambient glow
+    // PHASE 2 (0.14 - 0.58): Circular HUD construction at 0.50x speed (2640ms) & ambient glow (stops once settled)
     const hudProg = phaseWindow(t, 0.14, 0.58);
-    const idleSec = t > 0.36 ? elapsedSec - (TOTAL_DURATION_MS * 0.36) / 1000 : 0;
-    hud.update(hudProg, Math.max(0, idleSec));
+    const rotProgress = clamp01((t - 0.36) / 0.64);
+    const idleSec = rotProgress * ((TOTAL_DURATION_MS * 0.64) / 1000);
+    hud.update(hudProg, idleSec);
 
     const ambientAlpha = easeOutCubic(phaseWindow(t, 0.16, 0.56));
-    const idleBreath = t >= 1 ? 0.92 + 0.08 * Math.sin(elapsedSec * 1.1) : 1;
-    dom.ambient.style.opacity = (ambientAlpha * idleBreath).toFixed(3);
+    dom.ambient.style.opacity = ambientAlpha.toFixed(3);
 
     // PHASE 3 & 4 (0.34 - 0.80): Photo scanning beam + progressive particle reconstruction (starts after static texts)
     const scanProg = phaseWindow(t, 0.34, 0.78);
@@ -96,7 +96,11 @@ export function createAnimationController({
     const elapsedMs = now - startTime;
     const t = Math.min(1, elapsedMs / TOTAL_DURATION_MS);
     applyStateAtProgress(t, elapsedMs / 1000);
-    rafId = requestAnimationFrame(tick);
+    if (t < 1) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
   }
 
   function start() {

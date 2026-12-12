@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const HERO_DIR = path.join(ROOT, "hero-card");
-const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v5.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v6.webp");
 const TMP_DIR = "/tmp/sxm-hero-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");
@@ -183,7 +183,7 @@ async function main() {
   const HEIGHT = 675;
   const NUM_FRAMES = 72;
   const FRAME_MS = 75;
-  const FINAL_HOLD_MS = 1800;
+  const FINAL_HOLD_MS = 100;
 
   let chrome;
   let ws;
@@ -291,7 +291,8 @@ async function main() {
       framePaths.push(fp);
     }
 
-    const args = ["-loop", "0", "-min_size", "-mixed", "-q", "88"];
+    // Play animation once on load (-loop 1) and stay static on the settled final frame
+    const args = ["-loop", "1", "-min_size", "-mixed", "-q", "88"];
     framePaths.forEach((fp, idx) => {
       const delay = idx === framePaths.length - 1 ? FINAL_HOLD_MS : FRAME_MS;
       args.push("-d", String(delay), fp);

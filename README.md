@@ -1,8 +1,8 @@
-![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v5.webp)
+![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v6.webp)
 
 Working on [JalDrishti](https://github.com/Bipin1357/JalDrishti) — combining Sentinel-2 satellite analysis with automated field-photo verification so teams can monitor watershed and water-body changes with reliable evidence.
 
-![Contribution City — Saksham Jaiswal (@sxm-fr)](./assets/contribution-city-v2.webp)
+![Contribution City — Saksham Jaiswal (@sxm-fr)](./assets/contribution-city-v3.webp)
 *Every building is a day; taller means more contributions.*
 
 ---
