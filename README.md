@@ -1,6 +1,8 @@
 ![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v10.webp)
 
-Working on [JalDrishti](https://github.com/Bipin1357/JalDrishti) — combining Sentinel-2 satellite analysis with automated field-photo verification so teams can monitor watershed and water-body changes with reliable evidence.
+### About
+
+Computer Science (Data Science) student at **Techno Main Salt Lake** building where interactive UI engineering, AI tooling, and applied data systems meet. I ship web and Android releases for campus teams at [Samarth TMSL](https://www.samarthtmsl.in), build experimental prompt workflows and developer terminals ([Scrape-code](https://github.com/sxm-fr/Scrape-code), [Prompter](https://github.com/sxm-fr/Prompter)), and contribute computer-vision verification pipelines to real-world geospatial projects ([JalDrishti](https://github.com/Bipin1357/JalDrishti)).
 
 ![Contribution City — Saksham Jaiswal (@sxm-fr)](./assets/contribution-city-v5.webp)
 *Every building is a day; taller means more contributions.*
@@ -25,7 +27,7 @@ Working on [JalDrishti](https://github.com/Bipin1357/JalDrishti) — combining S
 
 **Owned builds (`sxm-fr`)**
 - **[saksham-portfolio](https://github.com/sxm-fr/saksham-portfolio)** — Data Science & Web Development portfolio built with React, GSAP, Matter.js, and Vite.
-- **[web-scrapper](https://github.com/sxm-fr/web-scrapper)** — Minimal dark AI prompt terminal with crosshair targeting and streaming output.
+- **[Scrape-code](https://github.com/sxm-fr/Scrape-code)** — Minimal dark AI prompt terminal with crosshair targeting and streaming output.
 - **[Website-25](https://github.com/sxm-fr/Website-25)** — Official web and Android platform for [Samarth TMSL](https://www.samarthtmsl.in) using React and Capacitor.
 - **[Prompter](https://github.com/sxm-fr/Prompter)** — Prompt engineering workspace and AI prompting experiments (WIP).
 - **[sxm-fr](https://github.com/sxm-fr/sxm-fr)** — GitHub profile README for `@sxm-fr`.
