@@ -1,6 +1,6 @@
 ![Saksham Jaiswal (@sxm-fr)](./assets/hero-v2.webp)
 
-**Saksham Jaiswal** (`@sxm-fr`) — B.Tech CSE (Data Science) undergrad at Techno Main Salt Lake building practical AI, data workflows, and web apps.
+Working on [JalDrishti](https://github.com/Bipin1357/JalDrishti) — combining Sentinel-2 satellite analysis with automated field-photo verification so teams can monitor watershed and water-body changes with reliable evidence.
 
 ---
 
