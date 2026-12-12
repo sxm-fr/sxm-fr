@@ -71,16 +71,17 @@ body {
 
 .portrait-ambient {
   position: absolute;
-  right: -2%;
-  top: 0%;
-  width: 56%;
+  right: 4%;
+  top: 10%;
+  width: 44%;
   aspect-ratio: 1 / 1;
+  border-radius: 50%;
   background: radial-gradient(
-    circle,
-    rgba(245, 158, 11, 0.24) 0%,
-    rgba(139, 92, 246, 0.12) 32%,
-    rgba(56, 189, 248, 0.035) 48%,
-    rgba(6, 11, 24, 0) 68%
+    circle closest-side,
+    rgba(245, 158, 11, 0.22) 0%,
+    rgba(139, 92, 246, 0.11) 46%,
+    rgba(56, 189, 248, 0.03) 68%,
+    rgba(6, 11, 24, 0) 98%
   );
   opacity: 0;
   pointer-events: none;
@@ -189,7 +190,6 @@ body {
 
 .hud-svg {
   z-index: 2;
-  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.34));
 }
 
 .scan-beam {
