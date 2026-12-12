@@ -1,11 +1,8 @@
 import { createHud } from "./hud.js";
-import {
-  buildNameGlyphs,
-  buildPortraitParticles,
-  renderNameGlyphs,
-  renderPortraitParticles,
-} from "./particles.js";
+import { buildNameGlyphs, renderNameGlyphs } from "./particles.js";
 import { createAnimationController } from "./animation.js";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 async function loadOptionalLiveData() {
   if (window.__LIVE_HERO_DATA) return window.__LIVE_HERO_DATA;
@@ -13,13 +10,13 @@ async function loadOptionalLiveData() {
     const res = await fetch("./live-data.json", { cache: "no-store" });
     if (res.ok) return await res.json();
   } catch {
-    // Standalone mode falls back to baked defaults and ./assets/avatar.png
+    // Standalone mode falls back to baked defaults
   }
   return null;
 }
 
 function applyLiveData(liveData, dom) {
-  if (!liveData) return "./assets/avatar.png";
+  if (!liveData) return;
 
   if (dom.stack && Array.isArray(liveData.languages) && liveData.languages.length > 0) {
     dom.stack.textContent = liveData.languages.slice(0, 3).join(" / ");
@@ -39,13 +36,74 @@ function applyLiveData(liveData, dom) {
     const valueEl = group.querySelector(".stat-value");
     if (valueEl) valueEl.textContent = String(nextVal);
   });
+}
 
-  return liveData.avatarDataUri || "./assets/avatar.png";
+async function createVectorPortrait(svgEl) {
+  const res = await fetch("./assets/portrait-vector.svg");
+  if (!res.ok) {
+    throw new Error(`Failed to load portrait vector SVG (${res.status})`);
+  }
+  const rawSvg = await res.text();
+  const doc = new DOMParser().parseFromString(rawSvg, "image/svg+xml");
+  const sourceSvg = doc.documentElement;
+
+  svgEl.innerHTML = "";
+
+  const defs = document.createElementNS(SVG_NS, "defs");
+
+  const circleClip = document.createElementNS(SVG_NS, "clipPath");
+  circleClip.setAttribute("id", "portraitCircleClip");
+  const circle = document.createElementNS(SVG_NS, "circle");
+  circle.setAttribute("cx", "400");
+  circle.setAttribute("cy", "400");
+  circle.setAttribute("r", "326");
+  circleClip.appendChild(circle);
+  defs.appendChild(circleClip);
+
+  const scanClip = document.createElementNS(SVG_NS, "clipPath");
+  scanClip.setAttribute("id", "portraitScanClip");
+  const scanRect = document.createElementNS(SVG_NS, "rect");
+  scanRect.setAttribute("x", "0");
+  scanRect.setAttribute("y", "0");
+  scanRect.setAttribute("width", "800");
+  scanRect.setAttribute("height", "0");
+  scanClip.appendChild(scanRect);
+  defs.appendChild(scanClip);
+
+  svgEl.appendChild(defs);
+
+  const outerGroup = document.createElementNS(SVG_NS, "g");
+  outerGroup.setAttribute("clip-path", "url(#portraitCircleClip)");
+
+  const revealGroup = document.createElementNS(SVG_NS, "g");
+  revealGroup.setAttribute("clip-path", "url(#portraitScanClip)");
+
+  const vectorRoot = document.createElementNS(SVG_NS, "g");
+  vectorRoot.setAttribute("transform", "translate(76, 74) scale(0.72)");
+  for (const child of Array.from(sourceSvg.children)) {
+    vectorRoot.appendChild(document.importNode(child, true));
+  }
+  revealGroup.appendChild(vectorRoot);
+
+  outerGroup.appendChild(revealGroup);
+  svgEl.appendChild(outerGroup);
+
+  return {
+    update(beamTopPct, scanProg, settledAlpha) {
+      if (scanProg <= 0) {
+        scanRect.setAttribute("height", "0");
+        return;
+      }
+      const revealY = Math.min(800, 800 * (beamTopPct / 100));
+      const h = settledAlpha >= 1 ? 800 : Math.max(0, revealY);
+      scanRect.setAttribute("height", h.toFixed(2));
+    },
+  };
 }
 
 async function init() {
   const hudSvg = document.getElementById("hudSvg");
-  const portraitCanvas = document.getElementById("portraitCanvas");
+  const portraitSvg = document.getElementById("portraitSvg");
   const nameCanvas = document.getElementById("nameCanvas");
 
   const dom = {
@@ -61,17 +119,15 @@ async function init() {
   };
 
   const liveData = await loadOptionalLiveData();
-  const avatarSrc = applyLiveData(liveData, dom);
+  applyLiveData(liveData, dom);
 
   const hud = createHud(hudSvg);
   const nameCells = buildNameGlyphs();
-  const portraitParticles = await buildPortraitParticles(avatarSrc);
+  const vectorPortrait = await createVectorPortrait(portraitSvg);
 
   const controller = createAnimationController({
     hud,
-    portraitCanvas,
-    portraitParticles,
-    renderPortrait: renderPortraitParticles,
+    vectorPortrait,
     nameCanvas,
     nameCells,
     renderName: renderNameGlyphs,
@@ -83,7 +139,6 @@ async function init() {
   window.seekHeroAnimation = (t) => controller.seekToProgress(t);
   window.__heroReady = true;
 
-  // Support optional ?t=0..1 query parameter for frame-by-frame QA verification
   const params = new URLSearchParams(window.location.search);
   if (params.has("t")) {
     controller.seekToProgress(Number(params.get("t")));

@@ -175,7 +175,7 @@ body {
 }
 
 .hud-svg,
-.portrait-canvas {
+.portrait-svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -183,7 +183,12 @@ body {
   display: block;
 }
 
+.portrait-svg {
+  z-index: 1;
+}
+
 .hud-svg {
+  z-index: 2;
   filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.34));
 }
 

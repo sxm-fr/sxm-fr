@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const HERO_DIR = path.join(ROOT, "hero-card");
-const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v6.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v7.webp");
 const TMP_DIR = "/tmp/sxm-hero-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");
@@ -19,7 +19,7 @@ const MIME_TYPES = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
-  ".svg": "image/svg+xml",
+  ".svg": "image/svg+xml; charset=utf-8",
 };
 
 function findChrome() {
@@ -114,17 +114,6 @@ async function fetchLiveData() {
         };
       }
     }
-  }
-
-  try {
-    const avatarRes = await fetch(stats.avatarUrl);
-    if (avatarRes.ok) {
-      const contentType = avatarRes.headers.get("content-type") || "image/jpeg";
-      const avatarBuf = Buffer.from(await avatarRes.arrayBuffer());
-      stats.avatarDataUri = `data:${contentType};base64,${avatarBuf.toString("base64")}`;
-    }
-  } catch (err) {
-    console.warn("Avatar fetch failed, falling back to local avatar asset:", err.message);
   }
 
   return stats;

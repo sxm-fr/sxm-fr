@@ -26,9 +26,7 @@ function revealTextByCharacters(el, fullText, progress) {
 
 export function createAnimationController({
   hud,
-  portraitCanvas,
-  portraitParticles,
-  renderPortrait,
+  vectorPortrait,
   nameCanvas,
   nameCells,
   renderName,
@@ -72,18 +70,19 @@ export function createAnimationController({
     const ambientAlpha = easeOutCubic(phaseWindow(t, 0.16, 0.56));
     dom.ambient.style.opacity = ambientAlpha.toFixed(3);
 
-    // PHASE 3 & 4 (0.34 - 0.80): Photo scanning beam + progressive particle reconstruction (starts after static texts)
+    // PHASE 3 & 4 (0.34 - 0.80): Photo scanning beam + progressive SVG vector portrait reveal
     const scanProg = phaseWindow(t, 0.34, 0.78);
     const scanNorm = easeOutCubic(scanProg);
     const beamFadeIn = phaseWindow(t, 0.34, 0.39);
     const beamFadeOut = 1 - phaseWindow(t, 0.74, 0.81);
     const beamOpacity = Math.min(beamFadeIn, beamFadeOut);
+    const beamTopPct = 12 + scanNorm * 76;
 
     dom.scanBeam.style.opacity = beamOpacity.toFixed(3);
-    dom.scanBeam.style.top = `${(12 + scanNorm * 76).toFixed(2)}%`;
+    dom.scanBeam.style.top = `${beamTopPct.toFixed(2)}%`;
 
     const settledAlpha = phaseWindow(t, 0.76, 0.86);
-    renderPortrait(portraitCanvas, portraitParticles, scanNorm * 1.12, settledAlpha);
+    vectorPortrait.update(beamTopPct, scanProg, settledAlpha);
 
     // PHASE 5 (0.52 - 0.92): Dot-matrix name animation (starts after static texts have loaded)
     const row0Prog = easeOutCubic(phaseWindow(t, 0.52, 0.76));
