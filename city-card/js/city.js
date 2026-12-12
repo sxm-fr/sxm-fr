@@ -198,18 +198,18 @@ function renderCity(canvas, grid, animProgress) {
   const MAX_ACTIVE_H = 44;
   const maxCount = Math.max(1, grid.busiestDay);
 
-  // Palette closely matched to Contribution City emerald/mint palette
-  const ZERO_TOP = "#165752";
-  const ZERO_LEFT = "#0f423e";
-  const ZERO_RIGHT = "#0a2e2b";
-  const GRID_SEAM = "#072523";
+  // Matched to main hero card: deep midnight navy baseplate + saturated amber-gold buildings
+  const ZERO_TOP = "#0e172e";
+  const ZERO_LEFT = "#0a1224";
+  const ZERO_RIGHT = "#070d1b";
+  const GRID_SEAM = "#1b294b";
 
-  const LOW_TOP = [82, 229, 198];
-  const HIGH_TOP = [182, 255, 238];
-  const LOW_LEFT = [54, 178, 154];
-  const HIGH_LEFT = [120, 232, 206];
-  const LOW_RIGHT = [26, 108, 95];
-  const HIGH_RIGHT = [52, 146, 130];
+  const LOW_TOP = [251, 191, 36];
+  const HIGH_TOP = [254, 249, 195];
+  const LOW_LEFT = [217, 119, 6];
+  const HIGH_LEFT = [245, 158, 11];
+  const LOW_RIGHT = [120, 53, 15];
+  const HIGH_RIGHT = [180, 83, 9];
 
   const waveFront = animProgress * 1.16;
 
@@ -250,7 +250,7 @@ function renderCity(canvas, grid, animProgress) {
       topFill,
       leftFill,
       rightFill,
-      "rgba(7, 46, 42, 0.42)",
+      "rgba(6, 11, 24, 0.55)",
       0.7
     );
   }
