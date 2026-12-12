@@ -9,7 +9,7 @@ Working on [JalDrishti](https://github.com/Bipin1357/JalDrishti) — combining S
 - **Core Technical Member — [Samarth TMSL](https://www.samarthtmsl.in)** *(Current · Techno Main Salt Lake)*  
   Frontend and Android platform engineering on [Website-25](https://github.com/sxm-fr/Website-25) (`React`, `Vite`, `Chart.js`, `Capacitor`).
 - **Smart India Hackathon 2026 — [JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(Collaborator · `Bipin1357/JalDrishti`)*  
-  Built OpenCV Laplacian blur and lens-smudge rejection (frontend + backend), Sentinel-2 NDVI/NDWI change detection and dual-API comparison, PostGIS/FastAPI route integration, and the interactive map and evidence UI (`Python`, `FastAPI`, `PostGIS`, `OpenCV`, `YOLO11`).
+  Built the blur and lens-smudge check that rejects bad field photos before they reach the map.
 
 **Core Stack**
 - **Data & ML:** Python, NumPy, Pandas, EDA, Regression, Time Series, OpenCV, YOLO11
@@ -28,7 +28,7 @@ Working on [JalDrishti](https://github.com/Bipin1357/JalDrishti) — combining S
 - **[sxm-fr](https://github.com/sxm-fr/sxm-fr)** — GitHub profile README for `@sxm-fr`.
 
 **Collaborations**
-- **[JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(`Bipin1357/JalDrishti`)* — Geospatial watershed monitoring for Smart India Hackathon 2026 (`FastAPI`, `PostGIS`, `OpenCV`, `YOLO11`, `Sentinel-2`); built CV blur/smudge validation, NDVI/NDWI comparison, API integration, and map UI.
+- **[JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(`Bipin1357/JalDrishti`)* — Geospatial watershed monitoring for Smart India Hackathon 2026; built the photo blur and smudge gate that keeps bad field uploads off the map.
 
 ---
 
