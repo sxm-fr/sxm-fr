@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitSkins / Living Identity — Saksham Jaiswal (@sxm-fr)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/hero.css" />
+</head>
+<body>
+  <main class="hero-viewport">
+    <section class="identity-card" id="identityCard" aria-label="GitSkins Living Identity Hero Card">
+      <!-- Engineering background grid & restrained portrait ambient glow -->
+      <div class="card-grid" aria-hidden="true"></div>
+      <div class="portrait-ambient" id="portraitAmbient" aria-hidden="true"></div>
+
+      <!-- Top technical header -->
+      <header class="card-header mono" id="cardHeader">
+        <span class="header-left">GITSKINS / LIVING IDENTITY</span>
+        <span class="header-right">@sxm-fr</span>
+      </header>
+
+      <!-- Main two-column hero content -->
+      <div class="card-body">
+        <div class="identity-left">
+          <p class="greeting mono" id="greetingText">HELLO, WORLD. I'M</p>
+          <canvas class="name-canvas" id="nameCanvas" width="1160" height="390" aria-label="Saksham Jaiswal"></canvas>
+          <p class="tech-stack mono" id="stackText">JavaScript / CSS / HTML</p>
+          <p class="tech-sub mono" id="subText">On the public internet</p>
+        </div>
+
+        <div class="identity-right">
+          <div class="hud-stage" id="hudStage">
+            <svg class="hud-svg" id="hudSvg" viewBox="0 0 800 800" aria-hidden="true"></svg>
+            <canvas class="portrait-canvas" id="portraitCanvas" width="800" height="800" aria-label="Particle portrait of Saksham Jaiswal"></canvas>
+            <div class="scan-beam" id="scanBeam" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom statistics strip -->
+      <footer class="card-footer">
+        <div class="footer-divider" id="footerDivider" aria-hidden="true"></div>
+        <div class="stats-bar">
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-group" data-stat="0">
+              <span class="stat-label mono">REPOSITORIES</span>
+              <span class="stat-value mono">4</span>
+            </div>
+            <span class="stat-dot" aria-hidden="true"></span>
+            <div class="stat-group" data-stat="1">
+              <span class="stat-label mono">STARS</span>
+              <span class="stat-value mono">1</span>
+            </div>
+            <span class="stat-dot" aria-hidden="true"></span>
+            <div class="stat-group" data-stat="2">
+              <span class="stat-label mono">CONTRIBUTIONS</span>
+              <span class="stat-value mono">55</span>
+            </div>
+            <span class="stat-dot" aria-hidden="true"></span>
+            <div class="stat-group" data-stat="3">
+              <span class="stat-label mono">FOLLOWERS</span>
+              <span class="stat-value mono">0</span>
+            </div>
+          </div>
+          <span class="brand-mark mono" id="brandMark">gitskins.com</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
