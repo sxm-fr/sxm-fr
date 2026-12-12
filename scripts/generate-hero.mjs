@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const OUT_WEBP = path.join(ROOT, "assets", "living-hero.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "hero-living.webp");
 const TMP_DIR = "/tmp/sxm-hero-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const HTML_PATH = path.join(TMP_DIR, "hero.html");
@@ -212,11 +212,29 @@ function buildHtml(stats) {
     flex: 1;
   }
 
+  .text-slot {
+    position: relative;
+  }
+
+  .ghost-base {
+    opacity: 0.11;
+    user-select: none;
+  }
+
+  .reveal-layer {
+    position: absolute;
+    inset: 0;
+    will-change: opacity, transform, -webkit-mask-image;
+  }
+
   .kicker {
     font-size: 12.5px;
     letter-spacing: 0.20em;
     color: #ca9a2e;
     font-weight: 500;
+  }
+
+  .kicker-wrap {
     margin-bottom: 14px;
   }
 
@@ -227,17 +245,23 @@ function buildHtml(stats) {
   }
 
   .stack-line {
-    margin-top: 18px;
     font-size: 20px;
     font-weight: 500;
     color: #e2e8f0;
     letter-spacing: -0.01em;
   }
 
+  .stack-wrap {
+    margin-top: 18px;
+  }
+
   .internet-line {
-    margin-top: 8px;
     font-size: 14.5px;
     color: #8b949e;
+  }
+
+  .internet-wrap {
+    margin-top: 8px;
   }
 
   .portrait-stage {
@@ -318,10 +342,22 @@ function buildHtml(stats) {
 
       <div class="center-grid">
         <div>
-          <div class="kicker mono">HELLO, WORLD. I'M</div>
+          <div class="text-slot kicker-wrap">
+            <div class="kicker mono ghost-base">HELLO, WORLD. I'M</div>
+            <div class="kicker mono reveal-layer" id="kickerReveal">HELLO, WORLD. I'M</div>
+          </div>
+
           <canvas id="nameCanvas" width="1160" height="392"></canvas>
-          <div class="stack-line mono">${langLine}</div>
-          <div class="internet-line mono">On the public internet</div>
+
+          <div class="text-slot stack-wrap">
+            <div class="stack-line mono ghost-base">${langLine}</div>
+            <div class="stack-line mono reveal-layer" id="stackReveal">${langLine}</div>
+          </div>
+
+          <div class="text-slot internet-wrap">
+            <div class="internet-line mono ghost-base">On the public internet</div>
+            <div class="internet-line mono reveal-layer" id="internetReveal">On the public internet</div>
+          </div>
         </div>
 
         <div class="portrait-stage">
@@ -385,7 +421,13 @@ function buildHtml(stats) {
         const idx = (y * 1160 + x) * 4;
         const val = maskData[idx];
         if (val > 45) {
-          nameCells.push({ x, y, val });
+          nameCells.push({
+            x,
+            y,
+            val,
+            row: y < 185 ? 0 : 1,
+            nx: Math.min(1, x / 940),
+          });
         }
       }
     }
@@ -435,27 +477,76 @@ function buildHtml(stats) {
             spCtx.fillText(glyphs[gIdx], x, y);
           }
         }
-
-        // Draw crisp ASCII # display name once
-        nCtx.clearRect(0, 0, 1160, 392);
-        nCtx.font = "700 11px 'JetBrains Mono', 'SF Mono', Menlo, monospace";
-        nCtx.textBaseline = 'middle';
-        for (const c of nameCells) {
-          const isEdge = c.val < 175;
-          const ch = isEdge ? '+' : '#';
-          const bright = Math.round(180 + 75 * (c.val / 255));
-          nCtx.fillStyle = 'rgb(' + bright + ',' + bright + ',' + Math.min(255, bright + 6) + ')';
-          nCtx.fillText(ch, c.x, c.y);
-        }
         resolve();
       };
       avatarImg.src = AVATAR_SRC;
     });
 
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function smoothstep(a, b, x) {
+      const u = clamp01((x - a) / (b - a));
+      return u * u * (3 - 2 * u);
+    }
+
+    // Left-to-right ghost wipe helper for HTML text lines (pixel-aligned over ghost base)
+    function applyGhostMask(el, t, inStart, inEnd, outStart, outEnd) {
+      if (t < outStart) {
+        const p = smoothstep(inStart, inEnd, t);
+        const edge = (-18 + p * 138).toFixed(1);
+        const soft = (-36 + p * 138).toFixed(1);
+        el.style.webkitMaskImage = 'linear-gradient(90deg, rgba(0,0,0,1) ' + soft + '%, rgba(0,0,0,0.45) ' + edge + '%, rgba(0,0,0,0) ' + (Number(edge) + 14).toFixed(1) + '%)';
+        el.style.opacity = (0.15 + 0.85 * Math.min(1, p * 2.2)).toFixed(3);
+      } else {
+        const q = smoothstep(outStart, outEnd, t);
+        const edge = (-18 + q * 138).toFixed(1);
+        const soft = (-36 + q * 138).toFixed(1);
+        el.style.webkitMaskImage = 'linear-gradient(90deg, rgba(0,0,0,0) ' + soft + '%, rgba(0,0,0,0.45) ' + edge + '%, rgba(0,0,0,1) ' + (Number(edge) + 14).toFixed(1) + '%)';
+        el.style.opacity = (1 - 0.88 * q).toFixed(3);
+      }
+    }
+
     window.renderFrame = function(t) {
       const tau = Math.PI * 2;
 
-      // Render rotating orbital rings around crisp ASCII portrait
+      // 1. Left-to-right ghost text appearance across HTML lines
+      applyGhostMask(document.getElementById('kickerReveal'), t, 0.02, 0.24, 0.78, 0.94);
+      applyGhostMask(document.getElementById('stackReveal'), t, 0.16, 0.42, 0.82, 0.96);
+      applyGhostMask(document.getElementById('internetReveal'), t, 0.22, 0.48, 0.84, 0.98);
+
+      // 2. Left-to-right ghost reveal on ASCII # display name ("Saksham" then "Jaiswal")
+      nCtx.clearRect(0, 0, 1160, 392);
+      nCtx.font = "700 11px 'JetBrains Mono', 'SF Mono', Menlo, monospace";
+      nCtx.textBaseline = 'middle';
+
+      for (const c of nameCells) {
+        const inDelay = c.row === 0 ? 0.05 : 0.12;
+        const outDelay = c.row === 0 ? 0.79 : 0.81;
+
+        // Reveal front sweeps left-to-right across nx (0..1)
+        const enterFront = (t - inDelay) / 0.26;
+        const enterProg = clamp01((enterFront - c.nx * 0.75) / 0.25);
+
+        // Fade front sweeps left-to-right back to ghost base
+        const exitFront = (t - outDelay) / 0.16;
+        const exitProg = t > outDelay ? clamp01((exitFront - c.nx * 0.70) / 0.30) : 0;
+
+        const vis = enterProg * (1 - exitProg);
+        const alpha = 0.10 + 0.90 * vis;
+
+        // Ghost morph: faint ':' / '+' while emerging or dissolving, crisp '#' when settled
+        let ch;
+        if (vis < 0.25) ch = ':';
+        else if (vis < 0.75) ch = '+';
+        else ch = c.val < 175 ? '+' : '#';
+
+        // Subtle left-to-right slide as each glyph materializes
+        const dx = -10 * (1 - enterProg) + 4 * exitProg;
+        const bright = Math.round(180 + 75 * (c.val / 255));
+        nCtx.fillStyle = 'rgba(' + bright + ',' + bright + ',' + Math.min(255, bright + 6) + ',' + alpha.toFixed(3) + ')';
+        nCtx.fillText(ch, c.x + dx, c.y);
+      }
+
+      // 3. Render rotating orbital rings around crisp ASCII portrait
       pCtx.clearRect(0, 0, 800, 800);
       pCtx.drawImage(staticPortraitCanvas, 0, 0);
 
@@ -505,8 +596,8 @@ async function main() {
   const CHROME = findChrome();
   const WIDTH = 1200;
   const HEIGHT = 680;
-  const NUM_FRAMES = 24;
-  const FRAME_MS = 85; // 24 * 85ms = 2.04s smooth loop
+  const NUM_FRAMES = 48;
+  const FRAME_MS = 70; // 48 * 70ms = 3.36s smooth reveal + hold + ghost dissolve
 
   const chrome = spawn(CHROME, [
     "--headless=new",
