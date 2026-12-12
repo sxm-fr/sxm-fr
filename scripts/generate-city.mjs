@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CITY_DIR = path.join(ROOT, "city-card");
-const OUT_WEBP = path.join(ROOT, "assets", "contribution-city-v3.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "contribution-city-v4.webp");
 const TMP_DIR = "/tmp/sxm-city-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");

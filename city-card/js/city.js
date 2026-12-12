@@ -198,18 +198,19 @@ function renderCity(canvas, grid, animProgress) {
   const MAX_ACTIVE_H = 44;
   const maxCount = Math.max(1, grid.busiestDay);
 
-  // Matched to main hero card: deep midnight navy baseplate + saturated amber-gold buildings
+  // Deep midnight navy baseplate + blue family buildings (light blue = less, dark blue = more)
   const ZERO_TOP = "#0e172e";
   const ZERO_LEFT = "#0a1224";
   const ZERO_RIGHT = "#070d1b";
   const GRID_SEAM = "#1b294b";
 
-  const LOW_TOP = [251, 191, 36];
-  const HIGH_TOP = [254, 249, 195];
-  const LOW_LEFT = [217, 119, 6];
-  const HIGH_LEFT = [245, 158, 11];
-  const LOW_RIGHT = [120, 53, 15];
-  const HIGH_RIGHT = [180, 83, 9];
+  // Light ice/sky blue for low contribution counts -> deep royal/sapphire blue for highest counts
+  const LOW_TOP = [186, 230, 253];
+  const HIGH_TOP = [59, 130, 246];
+  const LOW_LEFT = [125, 211, 252];
+  const HIGH_LEFT = [37, 99, 235];
+  const LOW_RIGHT = [56, 189, 248];
+  const HIGH_RIGHT = [30, 64, 175];
 
   const waveFront = animProgress * 1.16;
 
@@ -235,7 +236,7 @@ function renderCity(canvas, grid, animProgress) {
       continue;
     }
 
-    const colorMix = Math.min(1, intensity + (1 - local) * 0.15);
+    const colorMix = intensity;
     const topFill = lerpRgb(LOW_TOP, HIGH_TOP, colorMix);
     const leftFill = lerpRgb(LOW_LEFT, HIGH_LEFT, colorMix);
     const rightFill = lerpRgb(LOW_RIGHT, HIGH_RIGHT, colorMix);
@@ -250,8 +251,8 @@ function renderCity(canvas, grid, animProgress) {
       topFill,
       leftFill,
       rightFill,
-      "rgba(6, 11, 24, 0.55)",
-      0.7
+      "rgba(147, 197, 253, 0.22)",
+      0.65
     );
   }
 
