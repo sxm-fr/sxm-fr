@@ -44,7 +44,7 @@ export function createAnimationController({
     sub: dom.sub.textContent,
   };
 
-  function applyStateAtProgress(t, elapsedSec) {
+  function applyStateAtProgress(t, elapsedSec, settledAngleDeg = null) {
     // Bottom statistics (CONTRIBUTIONS, STARS, REPOSITORIES) remain static from initial load onwards
     dom.divider.style.transform = "scaleX(1)";
     dom.statGroups.forEach((el) => {
@@ -61,11 +61,10 @@ export function createAnimationController({
     revealTextByCharacters(dom.stack, originalTexts.stack, phaseWindow(t, 0.04, 0.11));
     revealTextByCharacters(dom.sub, originalTexts.sub, phaseWindow(t, 0.07, 0.14));
 
-    // PHASE 2 (0.14 - 0.58): Circular HUD construction at 0.50x speed (2640ms) & ambient glow (stops once settled)
+    // PHASE 2 (0.14 - 0.58): Circular HUD construction & continuous smooth orbital rotation
     const hudProg = phaseWindow(t, 0.14, 0.58);
-    const rotProgress = clamp01((t - 0.36) / 0.64);
-    const idleSec = rotProgress * ((TOTAL_DURATION_MS * 0.64) / 1000);
-    hud.update(hudProg, idleSec);
+    const idleSec = Math.max(0, elapsedSec - (TOTAL_DURATION_MS * 0.36) / 1000);
+    hud.update(hudProg, idleSec, settledAngleDeg);
 
     const ambientAlpha = easeOutCubic(phaseWindow(t, 0.16, 0.56));
     dom.ambient.style.opacity = ambientAlpha.toFixed(3);
@@ -90,21 +89,33 @@ export function createAnimationController({
     renderName(nameCanvas, nameCells, row0Prog, row1Prog);
   }
 
+  let settledStaticApplied = false;
+
   function tick(now) {
     if (startTime === null) startTime = now;
     const elapsedMs = now - startTime;
-    const t = Math.min(1, elapsedMs / TOTAL_DURATION_MS);
-    applyStateAtProgress(t, elapsedMs / 1000);
-    if (t < 1) {
-      rafId = requestAnimationFrame(tick);
+    const elapsedSec = elapsedMs / 1000;
+
+    if (elapsedMs < TOTAL_DURATION_MS) {
+      const t = elapsedMs / TOTAL_DURATION_MS;
+      applyStateAtProgress(t, elapsedSec);
     } else {
-      rafId = null;
+      if (!settledStaticApplied) {
+        applyStateAtProgress(1, elapsedSec);
+        settledStaticApplied = true;
+      } else {
+        // Keep everything on the card static while the circle around the photo keeps moving
+        const idleSec = Math.max(0, elapsedSec - (TOTAL_DURATION_MS * 0.36) / 1000);
+        hud.update(1, idleSec);
+      }
     }
+    rafId = requestAnimationFrame(tick);
   }
 
   function start() {
     if (rafId) cancelAnimationFrame(rafId);
     startTime = null;
+    settledStaticApplied = false;
     applyStateAtProgress(0, 0);
     rafId = requestAnimationFrame(tick);
   }
@@ -112,8 +123,15 @@ export function createAnimationController({
   function seekToProgress(t) {
     if (rafId) cancelAnimationFrame(rafId);
     rafId = null;
+    settledStaticApplied = false;
     applyStateAtProgress(clamp01(t), (clamp01(t) * TOTAL_DURATION_MS) / 1000);
   }
 
-  return { start, seekToProgress };
+  function seekCircleLoop(fraction) {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    applyStateAtProgress(1, TOTAL_DURATION_MS / 1000, clamp01(fraction) * 360);
+  }
+
+  return { start, seekToProgress, seekCircleLoop };
 }

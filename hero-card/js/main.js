@@ -137,6 +137,7 @@ async function init() {
   // Expose deterministic replay & inspection hooks
   window.replayHeroAnimation = () => controller.start();
   window.seekHeroAnimation = (t) => controller.seekToProgress(t);
+  window.seekHeroCircleLoop = (fraction) => controller.seekCircleLoop(fraction);
   window.__heroReady = true;
 
   const params = new URLSearchParams(window.location.search);

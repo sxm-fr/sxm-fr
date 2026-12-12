@@ -91,7 +91,7 @@ export function createHud(svgEl) {
   });
 
   return {
-    update(hudProgress, idleSeconds) {
+    update(hudProgress, idleSeconds, exactAngleDeg = null) {
       for (const item of trackedPaths) {
         const local = Math.max(0, Math.min(1, (hudProgress - item.delay * 0.45) / 0.55));
         const eased = 1 - Math.pow(1 - local, 3);
@@ -104,8 +104,8 @@ export function createHud(svgEl) {
         t.style.opacity = String(tickOpacity);
       }
 
-      // Calm orbital rotation at 0.50x speed (1.4 deg/s)
-      const angle = (idleSeconds * 1.4) % 360;
+      // Smooth continuous orbital rotation around the portrait
+      const angle = exactAngleDeg !== null ? (exactAngleDeg % 360) : (idleSeconds * 10) % 360;
       rotatingGroup.setAttribute("transform", `rotate(${angle.toFixed(2)} ${CX} ${CY})`);
     },
   };

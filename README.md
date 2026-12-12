@@ -1,4 +1,4 @@
-![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v8.webp)
+![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v9.webp)
 
 Working on [JalDrishti](https://github.com/Bipin1357/JalDrishti) — combining Sentinel-2 satellite analysis with automated field-photo verification so teams can monitor watershed and water-body changes with reliable evidence.
 
