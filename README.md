@@ -13,15 +13,10 @@ I like owning the bridge between frontend craft and data or validation checks so
 
 ### Experience
 
-- **Core Technical Member — [Samarth TMSL](https://www.samarthtmsl.in)** *(Current · Techno Main Salt Lake)*  
-  Frontend and Android platform engineering on [Website-25](https://github.com/sxm-fr/Website-25) (`React`, `Vite`, `Chart.js`, `Capacitor`).
-- **Smart India Hackathon 2026 — [JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(Collaborator · `Bipin1357/JalDrishti`)*  
-  Built the blur and lens-smudge check that rejects bad field photos before they reach the map.
+![Experience & Engineering Stack](./assets/experience-card-v1.webp)
 
-**Core Stack**
-- **Data & ML:** Python, NumPy, Pandas, EDA, Regression, Time Series, OpenCV, YOLO11
-- **Backend & Geospatial:** FastAPI, Flask, SQL, PostGIS, Sentinel-2, Google Earth Engine
-- **Frontend & UI:** JavaScript, React, Vite, Tailwind CSS, GSAP, Capacitor, Figma
+- **Core Technical Member — [Samarth TMSL](https://www.samarthtmsl.in)** *(Current · Techno Main Salt Lake)* — Frontend & Android engineering on [Website-25](https://github.com/sxm-fr/Website-25) (`React`, `Vite`, `Chart.js`, `Capacitor`).
+- **Smart India Hackathon 2026 — [JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(Collaborator · `Bipin1357/JalDrishti`)* — Built the blur and lens-smudge check rejecting bad field photos before they reach the map.
 
 ---
 

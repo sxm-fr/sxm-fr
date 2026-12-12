@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experience — Saksham Jaiswal (@sxm-fr)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/experience.css" />
+</head>
+<body>
+  <main class="exp-viewport">
+    <section class="exp-card" id="expCard" aria-label="Saksham Jaiswal Experience Card">
+      <div class="exp-grid" aria-hidden="true"></div>
+      <div class="exp-glow" aria-hidden="true"></div>
+
+      <!-- Subtle technical corner brackets -->
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <!-- Top Headline -->
+      <header class="exp-header">
+        <h1 class="exp-title">Building from data validation to shipped interfaces.</h1>
+        <p class="exp-subtitle">Web and Android engineering paired with computer vision, geospatial data, and interactive UI.</p>
+      </header>
+
+      <!-- Main Two-Column Content -->
+      <div class="exp-body">
+        <!-- Left Column: Timeline Roles -->
+        <aside class="timeline-col">
+          <article class="role-item role-first">
+            <span class="role-node node-amber" aria-hidden="true"></span>
+            <span class="timeline-track" aria-hidden="true"></span>
+            <div class="role-content">
+              <h2 class="role-title">Samarth TMSL</h2>
+              <span class="role-badge">Current</span>
+              <p class="role-desc">
+                Core Technical Member at Techno Main Salt Lake. Frontend and Android engineering on Website-25 with React, Vite, Chart.js, and Capacitor.
+              </p>
+            </div>
+          </article>
+
+          <article class="role-item">
+            <span class="role-node node-indigo" aria-hidden="true"></span>
+            <div class="role-content">
+              <h2 class="role-title">SIH 2026 · JalDrishti</h2>
+              <p class="role-desc">
+                Collaborator (Bipin1357/JalDrishti). Built the blur and lens-smudge check that rejects bad field photos before they reach the map.
+              </p>
+            </div>
+          </article>
+        </aside>
+
+        <!-- Right Column: Capability Grid & Delivery Path -->
+        <div class="detail-col">
+          <div class="cap-grid">
+            <div class="cap-cell">
+              <h3 class="cap-title">Data &amp; ML</h3>
+              <p class="cap-lines">
+                Python, NumPy, Pandas<br />
+                EDA, Regression, Time Series
+              </p>
+            </div>
+            <div class="cap-cell">
+              <h3 class="cap-title">Vision &amp; Gate</h3>
+              <p class="cap-lines">
+                OpenCV, YOLO11<br />
+                Blur &amp; smudge verification
+              </p>
+            </div>
+            <div class="cap-cell">
+              <h3 class="cap-title">Backend &amp; Geo</h3>
+              <p class="cap-lines">
+                FastAPI, Flask, SQL, PostGIS<br />
+                Sentinel-2, Earth Engine
+              </p>
+            </div>
+            <div class="cap-cell">
+              <h3 class="cap-title">Frontend &amp; App</h3>
+              <p class="cap-lines">
+                React, Vite, Tailwind, GSAP<br />
+                Capacitor, Chart.js, Figma
+              </p>
+            </div>
+          </div>
+
+          <div class="pipeline-section">
+            <p class="section-eyebrow mono">delivery path</p>
+            <div class="pipeline-row" aria-label="Delivery pipeline from Frontend to Production">
+              <span class="pipe-node">Frontend</span>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <span class="pipe-node">Capacitor</span>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <span class="pipe-node">FastAPI</span>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <span class="pipe-node">PostGIS</span>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <span class="pipe-node">OpenCV</span>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <span class="pipe-node node-active">Production</span>
+            </div>
+
+            <div class="meta-columns">
+              <div class="meta-block">
+                <span class="section-eyebrow mono">foundation</span>
+                <p class="meta-text">React web &amp; Capacitor Android builds, FastAPI APIs and PostGIS storage</p>
+              </div>
+              <div class="meta-block">
+                <span class="section-eyebrow mono">domain focus</span>
+                <p class="meta-text">Campus platforms (Samarth TMSL), AI tooling &amp; geospatial monitoring</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Segmented Technical Badge -->
+      <footer class="exp-footer">
+        <div class="spec-strip mono">
+          <span>sxm-fr / experience</span>
+          <span>saksham jaiswal</span>
+          <span>core stack</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
