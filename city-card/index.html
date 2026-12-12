@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contribution City — Saksham Jaiswal (@sxm-fr)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/city.css" />
+</head>
+<body>
+  <main class="city-viewport">
+    <section class="city-card" id="cityCard" aria-label="Contribution City 3D Calendar">
+      <div class="city-glow" aria-hidden="true"></div>
+      <canvas class="city-canvas" id="cityCanvas" width="2400" height="1240" aria-hidden="true"></canvas>
+
+      <div class="city-overlay">
+        <div class="city-stats">
+          <p class="city-eyebrow">CONTRIBUTION CITY</p>
+          <p class="city-total" id="cityTotal">58</p>
+          <p class="city-sub">contributions in the last year</p>
+          <div class="city-metrics">
+            <p id="cityActiveDays">15 active days</p>
+            <p id="cityBusiestDay">Busiest day: 11</p>
+          </div>
+        </div>
+
+        <footer class="city-footer">
+          <span class="city-handle mono" id="cityHandle">@sxm-fr</span>
+          <span class="city-caption">Every building is a day; taller means more contributions.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/city.js"></script>
+</body>
+</html>

@@ -26,16 +26,18 @@ jobs:
       - name: Generate live hero card
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/generate-hero.mjs
+        run: |
+          node scripts/generate-hero.mjs
+          node scripts/generate-city.mjs
 
       - name: Commit and push updated hero card
         run: |
-          if git diff --quiet assets/hero-living-v5.webp; then
-            echo "Hero card unchanged."
+          if git diff --quiet assets/hero-living-v5.webp assets/contribution-city-v1.webp; then
+            echo "Profile cards unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/hero-living-v5.webp
-          git commit -m "chore: update live living-identity hero stats"
+          git add assets/hero-living-v5.webp assets/contribution-city-v1.webp
+          git commit -m "chore: update live hero and contribution city stats"
           git push
