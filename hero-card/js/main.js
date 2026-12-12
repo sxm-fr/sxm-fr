@@ -27,14 +27,14 @@ function applyLiveData(liveData, dom) {
     dom.stack.textContent = liveData.stack.trim();
   }
 
-  const statValues = [
-    liveData.repos,
-    liveData.stars,
-    liveData.contributions,
-    liveData.followers,
-  ];
-  dom.statGroups.forEach((group, idx) => {
-    const nextVal = statValues[idx];
+  const statKeyMap = {
+    contributions: liveData.contributions,
+    stars: liveData.stars,
+    repos: liveData.repos,
+  };
+  dom.statGroups.forEach((group) => {
+    const key = group.dataset.stat;
+    const nextVal = statKeyMap[key];
     if (nextVal === undefined || nextVal === null) return;
     const valueEl = group.querySelector(".stat-value");
     if (valueEl) valueEl.textContent = String(nextVal);
@@ -58,7 +58,6 @@ async function init() {
     divider: document.getElementById("footerDivider"),
     statGroups: Array.from(document.querySelectorAll(".stat-group")),
     statDots: Array.from(document.querySelectorAll(".stat-dot")),
-    brandMark: document.getElementById("brandMark"),
   };
 
   const liveData = await loadOptionalLiveData();

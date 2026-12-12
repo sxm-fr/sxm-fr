@@ -34,7 +34,9 @@ export function createAnimationController({
   renderName,
   dom,
 }) {
-  const TOTAL_DURATION_MS = 4400;
+  // Extended timeline so circular HUD construction grows by +0.25x (1056ms -> 1320ms)
+  // and name + photo animations start strictly after all static texts finish loading.
+  const TOTAL_DURATION_MS = 5280;
   let startTime = null;
   let rafId = null;
 
@@ -45,58 +47,48 @@ export function createAnimationController({
   };
 
   function applyStateAtProgress(t, elapsedSec) {
-    // PHASE 1 (0.00 - 0.08): Empty grid; subtle header emerges at end of phase 1
-    const headerAlpha = easeOutCubic(phaseWindow(t, 0.04, 0.14));
-    dom.header.style.opacity = headerAlpha.toFixed(3);
+    // Bottom statistics (CONTRIBUTIONS, STARS, REPOSITORIES) remain static from initial load onwards
+    dom.divider.style.transform = "scaleX(1)";
+    dom.statGroups.forEach((el) => {
+      el.style.opacity = "1";
+    });
+    dom.statDots.forEach((el) => {
+      el.style.opacity = "1";
+    });
 
-    // PHASE 2 (0.08 - 0.30): Circular HUD construction & restrained amber ambient glow
-    const hudProg = phaseWindow(t, 0.08, 0.32);
-    const idleSec = t > 0.32 ? elapsedSec - (TOTAL_DURATION_MS * 0.32) / 1000 : 0;
+    // PHASE 1 (0.00 - 0.16): Static texts load first while name & photo stay hidden
+    const headerAlpha = easeOutCubic(phaseWindow(t, 0.0, 0.08));
+    dom.header.style.opacity = headerAlpha.toFixed(3);
+    revealTextByCharacters(dom.greeting, originalTexts.greeting, phaseWindow(t, 0.01, 0.09));
+    revealTextByCharacters(dom.stack, originalTexts.stack, phaseWindow(t, 0.05, 0.13));
+    revealTextByCharacters(dom.sub, originalTexts.sub, phaseWindow(t, 0.08, 0.16));
+
+    // PHASE 2 (0.16 - 0.41): Circular HUD construction (+0.25x longer: 1320ms vs 1056ms) & ambient glow
+    const hudProg = phaseWindow(t, 0.16, 0.41);
+    const idleSec = t > 0.41 ? elapsedSec - (TOTAL_DURATION_MS * 0.41) / 1000 : 0;
     hud.update(hudProg, Math.max(0, idleSec));
 
-    const ambientAlpha = easeOutCubic(phaseWindow(t, 0.14, 0.42));
+    const ambientAlpha = easeOutCubic(phaseWindow(t, 0.18, 0.46));
     const idleBreath = t >= 1 ? 0.92 + 0.08 * Math.sin(elapsedSec * 1.1) : 1;
     dom.ambient.style.opacity = (ambientAlpha * idleBreath).toFixed(3);
 
-    // PHASE 3 & 4 (0.22 - 0.64): Horizontal amber scanning beam + progressive particle reconstruction
-    const scanProg = phaseWindow(t, 0.22, 0.62);
+    // PHASE 3 & 4 (0.34 - 0.78): Photo scanning beam + progressive particle reconstruction (starts after static texts)
+    const scanProg = phaseWindow(t, 0.34, 0.76);
     const scanNorm = easeOutCubic(scanProg);
-    const beamFadeIn = phaseWindow(t, 0.22, 0.27);
-    const beamFadeOut = 1 - phaseWindow(t, 0.60, 0.67);
+    const beamFadeIn = phaseWindow(t, 0.34, 0.39);
+    const beamFadeOut = 1 - phaseWindow(t, 0.72, 0.79);
     const beamOpacity = Math.min(beamFadeIn, beamFadeOut);
 
     dom.scanBeam.style.opacity = beamOpacity.toFixed(3);
     dom.scanBeam.style.top = `${(12 + scanNorm * 76).toFixed(2)}%`;
 
-    const settledAlpha = phaseWindow(t, 0.62, 0.72);
+    const settledAlpha = phaseWindow(t, 0.74, 0.84);
     renderPortrait(portraitCanvas, portraitParticles, scanNorm * 1.12, settledAlpha);
 
-    // PHASE 5 (0.48 - 0.82): Strict 5-step typography reveal (no sliding)
-    revealTextByCharacters(dom.greeting, originalTexts.greeting, phaseWindow(t, 0.48, 0.58));
-
-    const row0Prog = easeOutCubic(phaseWindow(t, 0.54, 0.68));
-    const row1Prog = easeOutCubic(phaseWindow(t, 0.60, 0.74));
+    // PHASE 5 (0.50 - 0.90): Dot-matrix name animation (starts after static texts have loaded)
+    const row0Prog = easeOutCubic(phaseWindow(t, 0.50, 0.74));
+    const row1Prog = easeOutCubic(phaseWindow(t, 0.62, 0.88));
     renderName(nameCanvas, nameCells, row0Prog, row1Prog);
-
-    revealTextByCharacters(dom.stack, originalTexts.stack, phaseWindow(t, 0.68, 0.77));
-    revealTextByCharacters(dom.sub, originalTexts.sub, phaseWindow(t, 0.73, 0.82));
-
-    // PHASE 6 (0.78 - 0.95): Horizontal divider + 4 stats groups + amber separators + brand mark
-    const divProg = easeOutCubic(phaseWindow(t, 0.78, 0.88));
-    dom.divider.style.transform = `scaleX(${divProg.toFixed(3)})`;
-
-    dom.statGroups.forEach((el, idx) => {
-      const s = 0.81 + idx * 0.03;
-      const p = easeOutCubic(phaseWindow(t, s, s + 0.08));
-      el.style.opacity = p.toFixed(3);
-    });
-
-    dom.statDots.forEach((el, idx) => {
-      const s = 0.84 + idx * 0.025;
-      el.style.opacity = easeOutCubic(phaseWindow(t, s, s + 0.06)).toFixed(3);
-    });
-
-    dom.brandMark.style.opacity = easeOutCubic(phaseWindow(t, 0.88, 0.96)).toFixed(3);
   }
 
   function tick(now) {
