@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CITY_DIR = path.join(ROOT, "city-card");
-const OUT_WEBP = path.join(ROOT, "assets", "contribution-city-v4.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "contribution-city-v5.webp");
 const TMP_DIR = "/tmp/sxm-city-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");
@@ -146,8 +146,8 @@ async function main() {
 
   const { server, port } = await startStaticServer(liveData);
   const CHROME = findChrome();
-  const WIDTH = 1200;
-  const HEIGHT = 620;
+  const WIDTH = 780;
+  const HEIGHT = 350;
   const NUM_FRAMES = 44;
   const FRAME_MS = 65;
   const FINAL_HOLD_MS = 100;

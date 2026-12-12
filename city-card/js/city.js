@@ -1,10 +1,8 @@
 // Isometric 3D GitHub Contribution City renderer & smooth skyline animation
 
-const CANVAS_W = 1200;
-const CANVAS_H = 620;
+const CANVAS_W = 780;
+const CANVAS_H = 350;
 const DPR = 2;
-const COS30 = Math.cos(Math.PI / 6);
-const SIN30 = Math.sin(Math.PI / 6);
 
 function clamp01(v) {
   return Math.max(0, Math.min(1, v));
@@ -110,8 +108,10 @@ function prepareGrid(data) {
     }
   });
 
-  // Painter's depth order (back-to-front)
-  cells.sort((a, b) => a.depth - b.depth || a.col - b.col);
+  // Painter's depth order (back-to-front for rotated horizontal axes: larger col*uy - v*wy = closer)
+  const UY = 2.05;
+  const WY = 8.4;
+  cells.sort((a, b) => (a.col * UY - a.v * WY) - (b.col * UY - b.v * WY) || a.col - b.col);
 
   return {
     totalWeeks,
@@ -123,23 +123,28 @@ function prepareGrid(data) {
   };
 }
 
-function drawPrism(ctx, cx, cy, dx, dy, h, topFill, leftFill, rightFill, strokeColor, lineWidth) {
-  // Top diamond vertices
-  const tx = cx;
-  const ty = cy - dy - h;
-  const rx = cx + dx;
-  const ry = cy - h;
-  const bx = cx;
-  const by = cy + dy - h;
-  const lx = cx - dx;
-  const ly = cy - h;
+function drawPrism(ctx, cx, cy, u, w, h, topFill, leftFill, rightFill, strokeColor, lineWidth) {
+  const hux = u.x * 0.5;
+  const huy = u.y * 0.5;
+  const hwx = w.x * 0.5;
+  const hwy = w.y * 0.5;
 
-  // Left visible face
+  // Base corners around cell center (Back = top-most, Front = bottom-most)
+  const bxBase = cx - hux + hwx;
+  const byBase = cy - huy + hwy;
+  const rxBase = cx + hux + hwx;
+  const ryBase = cy + huy + hwy;
+  const fxBase = cx + hux - hwx;
+  const fyBase = cy + huy - hwy;
+  const lxBase = cx - hux - hwx;
+  const lyBase = cy - huy - hwy;
+
+  // Front-left wall (long week axis face, lit blue)
   ctx.beginPath();
-  ctx.moveTo(lx, ly);
-  ctx.lineTo(bx, by);
-  ctx.lineTo(bx, cy + dy);
-  ctx.lineTo(lx, cy);
+  ctx.moveTo(lxBase, lyBase - h);
+  ctx.lineTo(fxBase, fyBase - h);
+  ctx.lineTo(fxBase, fyBase);
+  ctx.lineTo(lxBase, lyBase);
   ctx.closePath();
   ctx.fillStyle = leftFill;
   ctx.fill();
@@ -149,12 +154,12 @@ function drawPrism(ctx, cx, cy, dx, dy, h, topFill, leftFill, rightFill, strokeC
     ctx.stroke();
   }
 
-  // Right visible face (shaded side)
+  // Front-right wall (7-day endcap axis face, darker shaded blue)
   ctx.beginPath();
-  ctx.moveTo(bx, by);
-  ctx.lineTo(rx, ry);
-  ctx.lineTo(rx, cy);
-  ctx.lineTo(bx, cy + dy);
+  ctx.moveTo(fxBase, fyBase - h);
+  ctx.lineTo(rxBase, ryBase - h);
+  ctx.lineTo(rxBase, ryBase);
+  ctx.lineTo(fxBase, fyBase);
   ctx.closePath();
   ctx.fillStyle = rightFill;
   ctx.fill();
@@ -164,12 +169,12 @@ function drawPrism(ctx, cx, cy, dx, dy, h, topFill, leftFill, rightFill, strokeC
     ctx.stroke();
   }
 
-  // Top diamond face
+  // Top face
   ctx.beginPath();
-  ctx.moveTo(tx, ty);
-  ctx.lineTo(rx, ry);
-  ctx.lineTo(bx, by);
-  ctx.lineTo(lx, ly);
+  ctx.moveTo(bxBase, byBase - h);
+  ctx.lineTo(rxBase, ryBase - h);
+  ctx.lineTo(fxBase, fyBase - h);
+  ctx.lineTo(lxBase, lyBase - h);
   ctx.closePath();
   ctx.fillStyle = topFill;
   ctx.fill();
@@ -186,14 +191,13 @@ function renderCity(canvas, grid, animProgress) {
   ctx.scale(DPR, DPR);
   ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Scale isometric grid so 53x7 calendar fits diagonally across right/center of card cleanly
-  const step = 13.4;
-  const dx = step * COS30;
-  const dy = step * SIN30;
-  const originX = 416;
-  const originY = 152;
+  // Rotated shallow-horizontal 3D grid (~11deg tilt) so the bar sits compactly inside 780x350
+  const u = { x: 10.6, y: 2.05 };
+  const w = { x: 11.2, y: -8.4 };
+  const originX = 82;
+  const originY = 166;
 
-  const BASE_H = 5.5;
+  const BASE_H = 5.0;
   const MIN_ACTIVE_H = 9;
   const MAX_ACTIVE_H = 44;
   const maxCount = Math.max(1, grid.busiestDay);
@@ -216,11 +220,11 @@ function renderCity(canvas, grid, animProgress) {
 
   for (let i = 0; i < grid.cells.length; i++) {
     const cell = grid.cells[i];
-    const cx = originX + (cell.col + cell.v) * dx;
-    const cy = originY + (cell.col - cell.v) * dy;
+    const cx = originX + cell.col * u.x + cell.v * w.x;
+    const cy = originY + cell.col * u.y + cell.v * w.y;
 
     if (cell.count <= 0) {
-      drawPrism(ctx, cx, cy, dx, dy, BASE_H, ZERO_TOP, ZERO_LEFT, ZERO_RIGHT, GRID_SEAM, 0.85);
+      drawPrism(ctx, cx, cy, u, w, BASE_H, ZERO_TOP, ZERO_LEFT, ZERO_RIGHT, GRID_SEAM, 0.8);
       continue;
     }
 
@@ -232,7 +236,7 @@ function renderCity(canvas, grid, animProgress) {
     const h = BASE_H + fullExtra * local;
 
     if (local <= 0.01) {
-      drawPrism(ctx, cx, cy, dx, dy, BASE_H, ZERO_TOP, ZERO_LEFT, ZERO_RIGHT, GRID_SEAM, 0.85);
+      drawPrism(ctx, cx, cy, u, w, BASE_H, ZERO_TOP, ZERO_LEFT, ZERO_RIGHT, GRID_SEAM, 0.8);
       continue;
     }
 
@@ -245,8 +249,8 @@ function renderCity(canvas, grid, animProgress) {
       ctx,
       cx,
       cy,
-      dx,
-      dy,
+      u,
+      w,
       h,
       topFill,
       leftFill,
@@ -263,7 +267,6 @@ async function init() {
   const data = await loadOptionalCityData();
   const grid = prepareGrid(data);
 
-  document.getElementById("cityTotal").textContent = String(grid.totalContributions);
   document.getElementById("cityActiveDays").textContent = `${grid.activeDays} active days`;
   document.getElementById("cityBusiestDay").textContent = `Busiest day: ${grid.busiestDay}`;
   document.getElementById("cityHandle").textContent = `@${grid.login}`;
