@@ -130,7 +130,8 @@ export function createAnimationController({
   function seekCircleLoop(fraction) {
     if (rafId) cancelAnimationFrame(rafId);
     rafId = null;
-    applyStateAtProgress(1, TOTAL_DURATION_MS / 1000, clamp01(fraction) * 360);
+    const endAngleDeg = ((TOTAL_DURATION_MS * 0.64) / 1000) * 10;
+    applyStateAtProgress(1, TOTAL_DURATION_MS / 1000, endAngleDeg + clamp01(fraction) * 360);
   }
 
   return { start, seekToProgress, seekCircleLoop };

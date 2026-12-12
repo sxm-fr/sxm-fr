@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const HERO_DIR = path.join(ROOT, "hero-card");
-const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v9.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v10.webp");
 const TMP_DIR = "/tmp/sxm-hero-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");
@@ -170,9 +170,12 @@ async function main() {
   const CHROME = findChrome();
   const WIDTH = 1200;
   const HEIGHT = 675;
-  // Static settled card with a seamless continuous 360deg orbital circle loop (144 frames @ 125ms = 18s/rev)
-  const NUM_FRAMES = 144;
-  const FRAME_MS = 125;
+  // Stage 1: Full scan reveal (56 frames @ 85ms = 4.76s)
+  // Stage 2: Static card with smooth 360deg orbital rotation (96 frames @ 125ms = 12.0s)
+  const REVEAL_FRAMES = 56;
+  const REVEAL_MS = 85;
+  const SPIN_FRAMES = 96;
+  const SPIN_MS = 125;
 
   let chrome;
   let ws;
@@ -266,25 +269,38 @@ async function main() {
     });
     await new Promise((r) => setTimeout(r, 150));
 
-    const framePaths = [];
-    for (let i = 0; i < NUM_FRAMES; i++) {
-      const frac = i / NUM_FRAMES;
+    const frameEntries = [];
+    for (let i = 0; i < REVEAL_FRAMES; i++) {
+      const t = i / (REVEAL_FRAMES - 1);
+      await call("Runtime.evaluate", { expression: `window.seekHeroAnimation(${t})` });
+      await new Promise((r) => setTimeout(r, 14));
+      const { data } = await call("Page.captureScreenshot", {
+        format: "png",
+        omitBackground: true,
+      });
+      const fp = path.join(FRAMES_DIR, `frame_${String(frameEntries.length).padStart(3, "0")}.png`);
+      writeFileSync(fp, Buffer.from(data, "base64"));
+      frameEntries.push({ fp, delay: REVEAL_MS });
+    }
+
+    for (let j = 1; j <= SPIN_FRAMES; j++) {
+      const frac = j / SPIN_FRAMES;
       await call("Runtime.evaluate", { expression: `window.seekHeroCircleLoop(${frac})` });
       await new Promise((r) => setTimeout(r, 14));
       const { data } = await call("Page.captureScreenshot", {
         format: "png",
         omitBackground: true,
       });
-      const fp = path.join(FRAMES_DIR, `frame_${String(i).padStart(3, "0")}.png`);
+      const fp = path.join(FRAMES_DIR, `frame_${String(frameEntries.length).padStart(3, "0")}.png`);
       writeFileSync(fp, Buffer.from(data, "base64"));
-      framePaths.push(fp);
+      frameEntries.push({ fp, delay: SPIN_MS });
     }
 
-    // Seamless infinite orbital rotation around static card, lossless so no square delta artifact occurs
+    // Encode near-lossless loop so reveal + 360deg orbital spin render without any square YUV artifact
     const args = ["-loop", "0", "-min_size", "-near_lossless", "75"];
-    framePaths.forEach((fp) => {
-      args.push("-d", String(FRAME_MS), fp);
-    });
+    for (const entry of frameEntries) {
+      args.push("-d", String(entry.delay), entry.fp);
+    }
     args.push("-o", OUT_WEBP);
 
     execFileSync("img2webp", args, { stdio: "inherit" });
