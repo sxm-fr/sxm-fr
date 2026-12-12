@@ -1,19 +1,20 @@
-![Saksham Jaiswal (@sxm-fr) — Data science & web engineering hero card](./assets/hero-v2.webp)
+![Saksham Jaiswal (@sxm-fr)](./assets/hero-v2.webp)
 
-**Saksham Jaiswal** (`@sxm-fr`) — CSE (Data Science) undergrad building practical AI, data workflows, and web apps.
+**Saksham Jaiswal** (`@sxm-fr`) — B.Tech CSE (Data Science) undergrad at Techno Main Salt Lake building practical AI, data workflows, and web apps.
 
 ---
 
 ### Experience
 
-![Experience — Core Technical Member at Samarth TMSL and Smart India Hackathon 2026 (JalDrishti)](./assets/experience-v2.png)
+- **Core Technical Member — [Samarth TMSL](https://www.samarthtmsl.in)** *(Current · Techno Main Salt Lake)*  
+  Frontend and Android platform engineering on [Website-25](https://github.com/sxm-fr/Website-25) (`React`, `Vite`, `Chart.js`, `Capacitor`).
+- **Smart India Hackathon 2026 — [JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(Collaborator · `Bipin1357/JalDrishti`)*  
+  Built OpenCV Laplacian blur and lens-smudge rejection (frontend + backend), Sentinel-2 NDVI/NDWI change detection and dual-API comparison, PostGIS/FastAPI route integration, and the interactive map and evidence UI (`Python`, `FastAPI`, `PostGIS`, `OpenCV`, `YOLO11`).
 
-- **Core Technical Member — [Samarth TMSL](https://www.samarthtmsl.in)** *(Techno Main Salt Lake)*: Frontend & Android platform development on [Website-25](https://github.com/sxm-fr/Website-25) (`React`, `Vite`, `Chart.js`, `Capacitor`).
-- **Smart India Hackathon 2026 — [JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(Team repo under `Bipin1357/JalDrishti`)*: Owned OpenCV Laplacian blur & lens-smudge rejection (frontend + backend), Sentinel-2 NDVI/NDWI change detection & dual-API comparison, PostGIS/FastAPI route sync, and interactive map/evidence UI.
-
----
-
-![GitHub activity, contribution streak, top languages, and contribution graph for @sxm-fr](./assets/stats-v2.png)
+**Core Stack**
+- **Data & ML:** Python, NumPy, Pandas, EDA, Regression, Time Series, OpenCV, YOLO11
+- **Backend & Geospatial:** FastAPI, Flask, SQL, PostGIS, Sentinel-2, Google Earth Engine
+- **Frontend & UI:** JavaScript, React, Vite, Tailwind CSS, GSAP, Capacitor, Figma
 
 ---
 
@@ -24,15 +25,17 @@
 - **[web-scrapper](https://github.com/sxm-fr/web-scrapper)** — Minimal dark AI prompt terminal with crosshair targeting and streaming output.
 - **[Website-25](https://github.com/sxm-fr/Website-25)** — Official web and Android platform for [Samarth TMSL](https://www.samarthtmsl.in) using React and Capacitor.
 - **[Prompter](https://github.com/sxm-fr/Prompter)** — Prompt engineering workspace and AI prompting experiments (WIP).
-- **[sxm-fr](https://github.com/sxm-fr/sxm-fr)** — GitHub profile README featuring dark-mode bento cards and live GitHub stats for `@sxm-fr`.
+- **[sxm-fr](https://github.com/sxm-fr/sxm-fr)** — GitHub profile README for `@sxm-fr`.
 
 **Collaborations**
-- **[JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(Bipin1357/JalDrishti)* — Geospatial watershed monitoring for Smart India Hackathon 2026 (`FastAPI`, `PostGIS`, `OpenCV`, `YOLO11`, `Sentinel-2`); built CV blur/smudge validation, NDVI/NDWI comparison, API integration, and map UI.
+- **[JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(`Bipin1357/JalDrishti`)* — Geospatial watershed monitoring for Smart India Hackathon 2026 (`FastAPI`, `PostGIS`, `OpenCV`, `YOLO11`, `Sentinel-2`); built CV blur/smudge validation, NDVI/NDWI comparison, API integration, and map UI.
 
 ---
 
 ### Connect
 
-![Connect with Saksham Jaiswal — Portfolio, LinkedIn, Email, X, and GitHub](./assets/connect.png)
-
-[Portfolio](https://saksham-portfolio-sand.vercel.app) · [LinkedIn](https://www.linkedin.com/in/jaiswalsaksham/) · [Email](mailto:sakshamjais12@gmail.com) · [X (@sakshamj_aiswal)](https://x.com/sakshamj_aiswal) · [GitHub (@sxm-fr)](https://github.com/sxm-fr)
+- **Portfolio:** [saksham-portfolio-sand.vercel.app](https://saksham-portfolio-sand.vercel.app)
+- **LinkedIn:** [linkedin.com/in/jaiswalsaksham](https://www.linkedin.com/in/jaiswalsaksham/)
+- **Email:** [sakshamjais12@gmail.com](mailto:sakshamjais12@gmail.com)
+- **X:** [@sakshamj_aiswal](https://x.com/sakshamj_aiswal)
+- **GitHub:** [github.com/sxm-fr](https://github.com/sxm-fr)
