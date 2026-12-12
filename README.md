@@ -2,7 +2,7 @@
 
 ### About
 
-Computer Science (Data Science) student at **Techno Main Salt Lake** building where interactive UI engineering, AI tooling, and applied data systems meet. I ship web and Android releases for campus teams at [Samarth TMSL](https://www.samarthtmsl.in), build experimental prompt workflows and developer terminals ([Scrape-code](https://github.com/sxm-fr/Scrape-code), [Prompter](https://github.com/sxm-fr/Prompter)), and contribute computer-vision verification pipelines to real-world geospatial projects ([JalDrishti](https://github.com/Bipin1357/JalDrishti)).
+I'm **Saksham Jaiswal**, a student at **Techno Main Salt Lake**.
 
 ![Contribution City — Saksham Jaiswal (@sxm-fr)](./assets/contribution-city-v5.webp)
 *Every building is a day; taller means more contributions.*
