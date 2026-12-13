@@ -1,7 +1,7 @@
 // Isometric 3D GitHub Contribution City renderer & smooth skyline animation
 
-const CANVAS_W = 780;
-const CANVAS_H = 350;
+const CANVAS_W = 1200;
+const CANVAS_H = 430;
 const DPR = 2;
 
 function clamp01(v) {
@@ -109,8 +109,8 @@ function prepareGrid(data) {
   });
 
   // Painter's depth order (back-to-front for rotated horizontal axes: larger col*uy - v*wy = closer)
-  const UY = 2.05;
-  const WY = 8.4;
+  const UY = 2.9;
+  const WY = 12.6;
   cells.sort((a, b) => (a.col * UY - a.v * WY) - (b.col * UY - b.v * WY) || a.col - b.col);
 
   return {
@@ -191,15 +191,15 @@ function renderCity(canvas, grid, animProgress) {
   ctx.scale(DPR, DPR);
   ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
-  // Rotated shallow-horizontal 3D grid (~11deg tilt) so the bar sits compactly inside 780x350
-  const u = { x: 10.6, y: 2.05 };
-  const w = { x: 11.2, y: -8.4 };
-  const originX = 82;
-  const originY = 166;
+  // Full-width shallow-horizontal 3D grid (~10deg tilt) spanning cleanly inside 1200x430
+  const u = { x: 16.5, y: 2.9 };
+  const w = { x: 17.2, y: -12.6 };
+  const originX = 126;
+  const originY = 216;
 
-  const BASE_H = 5.0;
-  const MIN_ACTIVE_H = 9;
-  const MAX_ACTIVE_H = 44;
+  const BASE_H = 6.5;
+  const MIN_ACTIVE_H = 12;
+  const MAX_ACTIVE_H = 58;
   const maxCount = Math.max(1, grid.busiestDay);
 
   // Deep midnight navy baseplate + blue family buildings (light blue = less, dark blue = more)

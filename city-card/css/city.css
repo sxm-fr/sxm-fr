@@ -42,8 +42,8 @@ body {
 
 .city-card {
   position: relative;
-  width: min(100%, 780px);
-  aspect-ratio: 780 / 350;
+  width: min(100%, 1200px);
+  aspect-ratio: 1200 / 430;
   border-radius: 16px;
   border: 1px solid var(--border-card);
   background: var(--bg-card);
@@ -85,7 +85,7 @@ body {
   z-index: 2;
   width: 100%;
   height: 100%;
-  padding: clamp(18px, 3vw, 28px) clamp(22px, 3.6vw, 34px) clamp(16px, 2.4vw, 24px);
+  padding: clamp(22px, 3vw, 34px) clamp(28px, 4vw, 48px) clamp(18px, 2.4vw, 28px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -93,22 +93,22 @@ body {
 }
 
 .city-stats {
-  max-width: 320px;
+  max-width: 440px;
 }
 
 .city-eyebrow {
-  font-size: clamp(10.5px, 1.1vw, 12.5px);
+  font-size: clamp(11px, 1.05vw, 13px);
   font-weight: 600;
   letter-spacing: 0.2em;
   color: var(--amber);
 }
 
 .city-metrics {
-  margin-top: clamp(8px, 1.1vw, 12px);
+  margin-top: clamp(8px, 1vw, 12px);
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: clamp(11.5px, 1.3vw, 13.5px);
+  gap: 20px;
+  font-size: clamp(12.5px, 1.25vw, 15px);
   font-weight: 500;
   color: var(--text-muted);
 }
