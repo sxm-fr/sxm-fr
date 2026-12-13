@@ -1,10 +1,23 @@
 ![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v10.webp)
 
-### About
+<div align="center">
 
-I'm **Saksham Jaiswal**, a student at **Techno Main Salt Lake**.  
-I work iteratively from quick focused experiments to full builds, keeping interfaces intentional and code minimal.  
+# Saksham Jaiswal
+
+**Student at Techno Main Salt Lake**
+
+I work iteratively from quick focused experiments to full builds, keeping interfaces intentional and code minimal.<br/>
 I like owning the bridge between frontend craft and data or validation checks so real-world inputs stay reliable before they ship.
+
+<sub>Techno Main Salt Lake · Building at [Samarth TMSL](https://www.samarthtmsl.in) | [JalDrishti](https://github.com/Bipin1357/JalDrishti)</sub>
+
+| **5** | **1** | **76** | **16** |
+| :---: | :---: | :---: | :---: |
+| Repositories | Stars | Contributions | Active Days |
+
+[GitHub](https://github.com/sxm-fr) · [Website](https://saksham-portfolio-sand.vercel.app)
+
+</div>
 
 <img src="./assets/contribution-city-v6.webp" alt="Contribution City — Saksham Jaiswal (@sxm-fr)" width="780" />
 *Every building is a day; taller means more contributions.*
