@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const HERO_DIR = path.join(ROOT, "hero-card");
-const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v10.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "hero-living-v11.webp");
 const TMP_DIR = "/tmp/sxm-hero-render";
 const FRAMES_DIR = path.join(TMP_DIR, "frames");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");
@@ -170,12 +170,12 @@ async function main() {
   const CHROME = findChrome();
   const WIDTH = 1200;
   const HEIGHT = 675;
-  // Stage 1: Full scan reveal (56 frames @ 85ms = 4.76s)
-  // Stage 2: Static card with smooth 360deg orbital rotation (96 frames @ 125ms = 12.0s)
+  // Stage 1: Full scan reveal (56 frames @ 70ms = 3.92s)
+  // Stage 2: Static card with smooth 25 FPS 360deg orbital rotation (240 frames @ 40ms = 9.6s, 1.5deg/frame)
   const REVEAL_FRAMES = 56;
-  const REVEAL_MS = 85;
-  const SPIN_FRAMES = 96;
-  const SPIN_MS = 125;
+  const REVEAL_MS = 70;
+  const SPIN_FRAMES = 240;
+  const SPIN_MS = 40;
 
   let chrome;
   let ws;

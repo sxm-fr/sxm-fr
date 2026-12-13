@@ -1,4 +1,4 @@
-![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v10.webp)
+![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v11.webp)
 
 <div align="center">
 
