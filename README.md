@@ -20,7 +20,6 @@ I like owning the bridge between frontend craft and data or validation checks so
 </div>
 
 <img src="./assets/contribution-city-v6.webp" alt="Contribution City — Saksham Jaiswal (@sxm-fr)" width="780" />
-*Every building is a day; taller means more contributions.*
 
 ---
 
