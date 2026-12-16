@@ -1,4 +1,4 @@
-![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v11.webp)
+![Saksham Jaiswal (@sxm-fr)](./assets/hero-living-v12.webp)
 
 <div align="center">
 
@@ -11,24 +11,26 @@ I like owning the bridge between frontend craft and data or validation checks so
 
 <sub>Techno Main Salt Lake · Building at [Samarth TMSL](https://www.samarthtmsl.in) | [JalDrishti](https://github.com/Bipin1357/JalDrishti)</sub>
 
-| **5** | **1** | **76** | **16** |
+<!-- STATS:START -->
+| **5** | **1** | **92** | **19** |
 | :---: | :---: | :---: | :---: |
 | Repositories | Stars | Contributions | Active Days |
+<!-- STATS:END -->
 
 [GitHub](https://github.com/sxm-fr) · [Website](https://saksham-portfolio-sand.vercel.app)
 
 </div>
 
-![Contribution City — Saksham Jaiswal (@sxm-fr)](./assets/contribution-city-v7.webp)
+![Contribution City — Saksham Jaiswal (@sxm-fr)](./assets/contribution-city-v8.webp)
 
 ---
 
 ### Experience
 
-![Experience & Engineering Stack](./assets/experience-card-v1.webp)
+![Experience & Engineering Stack](./assets/experience-card-v2.webp)
 
 - **Core Technical Member — [Samarth TMSL](https://www.samarthtmsl.in)** *(Current · Techno Main Salt Lake)* — Frontend & Android engineering on [Website-25](https://github.com/sxm-fr/Website-25) (`React`, `Vite`, `Chart.js`, `Capacitor`).
-- **Smart India Hackathon 2026 — [JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(Collaborator · `Bipin1357/JalDrishti`)* — Built the blur and lens-smudge check rejecting bad field photos before they reach the map.
+- **Smart India Hackathon 2026 — [JalDrishti](https://github.com/Bipin1357/JalDrishti)** *(Team Leader · `Bipin1357/JalDrishti`)* — Built the blur and lens-smudge check rejecting bad field photos before they reach the map.
 
 ---
 
