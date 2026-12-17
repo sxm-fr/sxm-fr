@@ -12,7 +12,7 @@ I like owning the bridge between frontend craft and data or validation checks so
 <sub>Techno Main Salt Lake · Building at [Samarth TMSL](https://www.samarthtmsl.in) | [JalDrishti](https://github.com/Bipin1357/JalDrishti)</sub>
 
 <!-- STATS:START -->
-| **5** | **1** | **100** | **20** |
+| **5** | **1** | **106** | **20** |
 | :---: | :---: | :---: | :---: |
 | Repositories | Stars | Contributions | Active Days |
 <!-- STATS:END -->
