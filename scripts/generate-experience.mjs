@@ -5,7 +5,7 @@ import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const EXP_DIR = path.join(ROOT, "experience-card");
-const OUT_WEBP = path.join(ROOT, "assets", "experience-card-v2.webp");
+const OUT_WEBP = path.join(ROOT, "assets", "experience-card-v3.webp");
 const TMP_DIR = "/tmp/sxm-exp-render";
 const PNG_PATH = path.join(TMP_DIR, "experience.png");
 const USER_DATA_DIR = path.join(TMP_DIR, "chrome-profile");
